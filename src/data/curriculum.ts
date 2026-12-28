@@ -75,7 +75,7 @@ export const SESSIONS: SessionItem[] = [
     number: 1,
     title: "Kenalan dengan AI",
     subtitle: "Akun siap, privasi aman, jurus salin-tempel HP, dan ringkas teks pendek",
-    duration: "90 menit",
+    duration: "15 menit",
     outcomes: [
       "Punya akun chatbot (ChatGPT, Claude, atau Gemini) dengan pengaturan privasi yang aman",
       "Paham beda Chatbot, AI Generatif, dan AI Agent dalam bahasa sehari-hari",
@@ -123,7 +123,7 @@ export const SESSIONS: SessionItem[] = [
     number: 2,
     title: "Rumus Prompt 5 Baris",
     subtitle: "Memberi perintah yang jelas plus satu putaran perbaikan (iterasi)",
-    duration: "90 menit",
+    duration: "20 menit",
     outcomes: [
       "Mampu menulis perintah kerja memakai Rumus 5 Baris (Konteks, Tujuan, Batasan, Contoh, Hasil Akhir)",
       "Mengubah transkrip rapat mentah menjadi ringkasan 1 halaman siap baca (Prompt P3)",
@@ -166,7 +166,7 @@ export const SESSIONS: SessionItem[] = [
     number: 3,
     title: "Notulensi & Cek Fakta",
     subtitle: "Olah transkrip panjang dan tabel fakta atau angka wajib cek",
-    duration: "90 menit",
+    duration: "25 menit",
     outcomes: [
       "Mengambil transkrip video YouTube atau rekaman rapat lewat HP maupun laptop",
       "Menyusun notulensi lengkap dengan Prompt P4 atau kirim bertahap P5 untuk teks panjang",
@@ -209,7 +209,7 @@ export const SESSIONS: SessionItem[] = [
     number: 4,
     title: "Mengenal AI Agent",
     subtitle: "Chat vs Agent, CLI vs GUI, cek perangkat, pilih Jalur A atau B",
-    duration: "90 menit",
+    duration: "20 menit",
     outcomes: [
       "Paham cara kerja AI Agent yang bisa membaca folder, menyunting dokumen, dan menjalankan SOP (Skill)",
       "Bisa membedakan alat berbasis Terminal (CLI) dan Aplikasi Visual (GUI)",
@@ -252,7 +252,7 @@ export const SESSIONS: SessionItem[] = [
     number: 5,
     title: "Proyek Dokumen Final",
     subtitle: "Dokumen atau notulensi pilihan sendiri jadi PDF rapi dan terverifikasi",
-    duration: "90 menit",
+    duration: "20 menit",
     outcomes: [
       "Menyelesaikan 1 proyek dokumen utuh dari topik kerja atau webinar pilihan sendiri",
       "Menutup seluruh tanda [PERIKSA] dan [SUMBER: CARI] lewat pengecekan manual",
@@ -295,7 +295,7 @@ export const SESSIONS: SessionItem[] = [
     number: 6,
     title: "AI untuk Kerja & Usaha",
     subtitle: "Alat bantu kerja, kartu ide usaha jujur, dan rencana uji 7 hari",
-    duration: "90 menit",
+    duration: "20 menit",
     outcomes: [
       "Membuat 1 alat bantu kerja atau belajar siap pakai (kartu belajar, soal latihan, peta pikiran, atau draf SOP) dengan P8",
       "Menyusun Kartu Ide Usaha (P9) dan membedah 5 potensi kegagalan secara jujur (P11)",
@@ -571,24 +571,24 @@ export const GRADUATION_CRITERIA = [
 
 export const FOLLOWUP_4_WEEKS = [
   {
-    week: "Minggu 1",
-    target: "Buat dokumen atau notulensi kedua secara mandiri dari rapat atau webinar pilihan Anda",
-    milestone: "PDF kedua selesai dan terverifikasi",
+    week: "Diskusi Praktek",
+    target: "Bagikan hasil notulensi atau dokumen Anda di Grup WA Komunitas untuk mendapat masukan sesama peserta",
+    milestone: "Tanya jawab langsung",
   },
   {
-    week: "Minggu 2",
-    target: "Kirim dokumen kedua ke Kang Aris di grup kelas untuk mendapatkan umpan balik",
-    milestone: "Masukan diterima dan direvisi",
+    week: "Tanya Jawab Prompt",
+    target: "Konsultasikan kendala prompt yang belum akurat saat mengolah transkrip rapat asli",
+    milestone: "Dibantu Kang Aris",
   },
   {
-    week: "Minggu 3",
-    target: "Terapkan AI untuk 1 kebutuhan rutin kerja atau belajar lain (email, SOP, flashcard, atau soal)",
-    milestone: "Kartu Pemakaian kedua aktif dipakai",
+    week: "Update Template",
+    target: "Dapatkan pembaruan kerangka prompt praktis dan tips alat AI gratis terbaru",
+    milestone: "Akses di grup",
   },
   {
-    week: "Minggu 4",
-    target: "Laporkan hasil Rencana Uji 7 Hari dan ikuti sesi evaluasi bersama (60 menit)",
-    milestone: "Keputusan jelas: lanjut, ubah, atau berhenti",
+    week: "Berbagi Kasus Kerja",
+    target: "Tukarkan pengalaman penerapan AI dari berbagai profesi, tim kantor, maupun usaha",
+    milestone: "Komunitas aktif",
   },
 ];
 

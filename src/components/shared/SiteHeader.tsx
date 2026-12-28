@@ -35,7 +35,7 @@ const LANDING_LINKS = [
 ];
 
 const PORTAL_LINKS = [
-  { href: "#kurikulum", label: "6 Sesi" },
+  { href: "#kurikulum", label: "6 Tahap" },
   { href: "#praktik", label: "Praktik" },
   { href: "#sertifikat", label: "Sertifikat" },
   { href: "#prompt", label: "Prompt" },

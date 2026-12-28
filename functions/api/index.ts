@@ -171,6 +171,15 @@ function cleanText(value: unknown, maxLen: number): string {
   return value.trim().slice(0, maxLen);
 }
 
+function cleanOptionalUrl(value: unknown): { ok: true; value: string } | { ok: false } {
+  const cleaned = cleanText(value, 400);
+  if (!cleaned) return { ok: true, value: "" };
+  if (/^https?:\/\/\S+$/i.test(cleaned)) {
+    return { ok: true, value: cleaned };
+  }
+  return { ok: false };
+}
+
 function slugify(value: string): string {
   return value
     .toLowerCase()
@@ -267,13 +276,15 @@ interface RawBatchRow {
   highlights: unknown;
   syllabus: unknown;
   show_interactive_demo: boolean | null;
+  ebook_url: string | null;
+  community_wa_url: string | null;
   confirmed_seat_count?: number | string | null;
   ebook_confirmed_count?: number | string | null;
   pending_count?: number | string | null;
   total_registrations?: number | string | null;
 }
 
-function mapBatchRowToCourse(row: RawBatchRow): CourseItem {
+function mapBatchRowToCourse(row: RawBatchRow, includePrivate = false): CourseItem {
   const packages = sanitizePackages(row.packages);
   const highlights = sanitizeHighlights(row.highlights);
   const syllabus = sanitizeSyllabus(row.syllabus);
@@ -306,7 +317,7 @@ function mapBatchRowToCourse(row: RawBatchRow): CourseItem {
     format: row.format || "Full Online",
     platform: row.platform || "Live via Zoom / Google Meet",
     scheduleDetail:
-      row.schedule_detail || "6 Sesi x 90 Menit, plus pendampingan 4 minggu",
+      row.schedule_detail || "1 Sesi Intensif (120 Menit Teori & Praktek) + Grup WA Komunitas",
     seatTotal,
     feeNote: row.fee_note || "",
     isOpen: status !== "closed" && Boolean(row.is_open),
@@ -320,6 +331,12 @@ function mapBatchRowToCourse(row: RawBatchRow): CourseItem {
     seatRemaining: Math.max(0, seatTotal - confirmedCount),
     totalRegistrations,
     source: "database",
+    ...(includePrivate
+      ? {
+          ebookUrl: row.ebook_url || "",
+          communityWaUrl: row.community_wa_url || "",
+        }
+      : {}),
   };
 }
 
@@ -337,7 +354,10 @@ function getSeatConsumingPackageExpr(alias = "r", batchAlias = "b"): string {
   `;
 }
 
-async function fetchCoursesFromDb(pool: Pool): Promise<CourseItem[]> {
+async function fetchCoursesFromDb(
+  pool: Pool,
+  includePrivate = false
+): Promise<CourseItem[]> {
   const seatExpr = getSeatConsumingPackageExpr("r", "b");
   const result = await pool.query(`
     SELECT
@@ -345,6 +365,7 @@ async function fetchCoursesFromDb(pool: Pool): Promise<CourseItem[]> {
       b.status, b.is_featured, b.sort_order, b.start_date, b.start_date_full,
       b.format, b.platform, b.schedule_detail, b.seat_total, b.is_open,
       b.fee_note, b.packages, b.highlights, b.syllabus, b.show_interactive_demo,
+      b.ebook_url, b.community_wa_url,
       COUNT(r.id) FILTER (WHERE ${seatExpr})::int AS confirmed_seat_count,
       COUNT(r.id) FILTER (WHERE r.status = 'confirmed' AND r.package_id = 'ebook-only')::int AS ebook_confirmed_count,
       COUNT(r.id) FILTER (WHERE r.status = 'pending')::int AS pending_count,
@@ -354,12 +375,15 @@ async function fetchCoursesFromDb(pool: Pool): Promise<CourseItem[]> {
     GROUP BY b.id
     ORDER BY b.sort_order ASC, b.created_at ASC
   `);
-  return (result.rows as RawBatchRow[]).map(mapBatchRowToCourse);
+  return (result.rows as RawBatchRow[]).map((r) =>
+    mapBatchRowToCourse(r, includePrivate)
+  );
 }
 
 async function fetchCourseBySlugOrId(
   pool: Pool,
-  slugOrId: string
+  slugOrId: string,
+  includePrivate = false
 ): Promise<CourseItem | null> {
   const seatExpr = getSeatConsumingPackageExpr("r", "b");
   const result = await pool.query(
@@ -369,6 +393,7 @@ async function fetchCourseBySlugOrId(
       b.status, b.is_featured, b.sort_order, b.start_date, b.start_date_full,
       b.format, b.platform, b.schedule_detail, b.seat_total, b.is_open,
       b.fee_note, b.packages, b.highlights, b.syllabus, b.show_interactive_demo,
+      b.ebook_url, b.community_wa_url,
       COUNT(r.id) FILTER (WHERE ${seatExpr})::int AS confirmed_seat_count,
       COUNT(r.id) FILTER (WHERE r.status = 'confirmed' AND r.package_id = 'ebook-only')::int AS ebook_confirmed_count,
       COUNT(r.id) FILTER (WHERE r.status = 'pending')::int AS pending_count,
@@ -382,7 +407,7 @@ async function fetchCourseBySlugOrId(
     [slugOrId]
   );
   if (result.rows.length === 0) return null;
-  return mapBatchRowToCourse(result.rows[0] as RawBatchRow);
+  return mapBatchRowToCourse(result.rows[0] as RawBatchRow, includePrivate);
 }
 
 async function handleGetCourses(
@@ -1002,7 +1027,8 @@ async function handleAdminListRegistrations(
         r.occupation, r.selected_path, r.device, r.experience, r.goal,
         r.status, r.admin_note, r.package_id, r.package_name, r.package_price,
         r.confirmed_at, r.created_at, r.updated_at,
-        b.title AS course_title, b.slug AS course_slug, b.status AS course_status
+        b.title AS course_title, b.slug AS course_slug, b.status AS course_status,
+        b.ebook_url AS course_ebook_url, b.community_wa_url AS course_community_wa_url
       FROM registrations r
       LEFT JOIN batches b ON b.id = r.batch_id
       WHERE ${conditions.join(" AND ")}
@@ -1217,7 +1243,7 @@ async function handleAdminListCourses(request: Request): Promise<Response> {
   }
 
   try {
-    const courses = await fetchCoursesFromDb(pool);
+    const courses = await fetchCoursesFromDb(pool, true);
     return jsonResponse(request, { ok: true, courses }, 200);
   } catch (err) {
     console.error("admin courses GET error:", err);
@@ -1250,6 +1276,8 @@ interface CoursePayload {
   highlights?: unknown;
   syllabus?: unknown;
   showInteractiveDemo?: unknown;
+  ebookUrl?: unknown;
+  communityWaUrl?: unknown;
 }
 
 async function handleAdminCreateCourse(request: Request): Promise<Response> {
@@ -1326,6 +1354,22 @@ async function handleAdminCreateCourse(request: Request): Promise<Response> {
   const highlights = sanitizeHighlights(body.highlights);
   const syllabus = sanitizeSyllabus(body.syllabus);
   const showInteractiveDemo = Boolean(body.showInteractiveDemo);
+  const ebookUrlCheck = cleanOptionalUrl(body.ebookUrl);
+  const communityWaCheck = cleanOptionalUrl(body.communityWaUrl);
+  if (!ebookUrlCheck.ok) {
+    return jsonResponse(
+      request,
+      { ok: false, error: "Link Ebook harus diawali https:// atau http://." },
+      400
+    );
+  }
+  if (!communityWaCheck.ok) {
+    return jsonResponse(
+      request,
+      { ok: false, error: "Link Grup WA harus diawali https:// atau http://." },
+      400
+    );
+  }
   const isOpen = status !== "closed";
 
   try {
@@ -1339,12 +1383,12 @@ async function handleAdminCreateCourse(request: Request): Promise<Response> {
         id, slug, name, title, subtitle, category, audience, status,
         is_featured, sort_order, start_date, start_date_full, format, platform,
         schedule_detail, seat_total, is_open, fee_note, packages, highlights,
-        syllabus, show_interactive_demo, updated_at
+        syllabus, show_interactive_demo, ebook_url, community_wa_url, updated_at
       ) VALUES (
         $1, $2, $3, $4, $5, $6, $7, $8,
         $9, $10, $11, $12, $13, $14,
         $15, $16, $17, $18, $19::jsonb, $20::jsonb,
-        $21::jsonb, $22, NOW()
+        $21::jsonb, $22, $23, $24, NOW()
       )
       `,
       [
@@ -1370,10 +1414,12 @@ async function handleAdminCreateCourse(request: Request): Promise<Response> {
         JSON.stringify(highlights),
         JSON.stringify(syllabus),
         showInteractiveDemo,
+        ebookUrlCheck.value,
+        communityWaCheck.value,
       ]
     );
 
-    const created = await fetchCourseBySlugOrId(pool, slug);
+    const created = await fetchCourseBySlugOrId(pool, slug, true);
     return jsonResponse(request, { ok: true, course: created }, 201);
   } catch (err: unknown) {
     const code = (err as { code?: string })?.code;
@@ -1425,7 +1471,7 @@ async function handleAdminPatchCourse(
     );
   }
 
-  const existing = await fetchCourseBySlugOrId(pool, id);
+  const existing = await fetchCourseBySlugOrId(pool, id, true);
   if (!existing) {
     return jsonResponse(
       request,
@@ -1515,6 +1561,30 @@ async function handleAdminPatchCourse(
     body.showInteractiveDemo !== undefined
       ? Boolean(body.showInteractiveDemo)
       : existing.showInteractiveDemo;
+  let nextEbookUrl = existing.ebookUrl || "";
+  if (body.ebookUrl !== undefined) {
+    const check = cleanOptionalUrl(body.ebookUrl);
+    if (!check.ok) {
+      return jsonResponse(
+        request,
+        { ok: false, error: "Link Ebook harus diawali https:// atau http://." },
+        400
+      );
+    }
+    nextEbookUrl = check.value;
+  }
+  let nextCommunityUrl = existing.communityWaUrl || "";
+  if (body.communityWaUrl !== undefined) {
+    const check = cleanOptionalUrl(body.communityWaUrl);
+    if (!check.ok) {
+      return jsonResponse(
+        request,
+        { ok: false, error: "Link Grup WA harus diawali https:// atau http://." },
+        400
+      );
+    }
+    nextCommunityUrl = check.value;
+  }
   const nextIsOpen = nextStatus !== "closed";
 
   try {
@@ -1550,8 +1620,10 @@ async function handleAdminPatchCourse(
         highlights = $19::jsonb,
         syllabus = $20::jsonb,
         show_interactive_demo = $21,
+        ebook_url = $22,
+        community_wa_url = $23,
         updated_at = NOW()
-      WHERE id = $22
+      WHERE id = $24
       `,
       [
         nextSlug,
@@ -1575,11 +1647,13 @@ async function handleAdminPatchCourse(
         JSON.stringify(nextHighlights),
         JSON.stringify(nextSyllabus),
         nextShowDemo,
+        nextEbookUrl,
+        nextCommunityUrl,
         existing.id,
       ]
     );
 
-    const updated = await fetchCourseBySlugOrId(pool, existing.id);
+    const updated = await fetchCourseBySlugOrId(pool, existing.id, true);
     return jsonResponse(request, { ok: true, course: updated }, 200);
   } catch (err: unknown) {
     const code = (err as { code?: string })?.code;

@@ -143,7 +143,7 @@ export function PathFinderQuiz({ onApplyRecommendation }: PathFinderQuizProps) {
 
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {recommendedPath === "A"
-                      ? "Anda bisa mengikuti seluruh 6 sesi sampai lulus dan mengunduh sertifikat cukup dari HP atau browser, tanpa memasang aplikasi berat."
+                      ? "Anda bisa mengikuti seluruh materi 120 menit sampai selesai dan mengunduh sertifikat cukup dari HP atau browser, tanpa memasang aplikasi berat."
                       : "Selain menguasai Jalur A sebagai fondasi wajib, perangkat dan target Anda cocok untuk melanjut ke Jalur B di Sesi 4: memakai AI Agent dan berkas SOP (Skill) langsung di laptop."}
                   </p>
 
@@ -154,7 +154,7 @@ export function PathFinderQuiz({ onApplyRecommendation }: PathFinderQuizProps) {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                      <span>Tetap mendapat pendampingan 4 minggu bersama Kang Aris</span>
+                      <span>Tetap bergabung di Grup WA Komunitas bersama Kang Aris</span>
                     </li>
                   </ul>
 

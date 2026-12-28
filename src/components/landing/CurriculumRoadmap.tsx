@@ -15,11 +15,11 @@ export function CurriculumRoadmap() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl space-y-2.5">
           <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Enam sesi bertahap dengan satu hasil nyata di tiap pertemuan
+            Enam tahap materi dalam 1 sesi intensif (120 menit)
           </h2>
           <p className="text-sm text-muted-foreground sm:text-base">
-            Setiap sesi berlangsung 90 menit. Klik judul sesi untuk melihat
-            target keterampilan dan latihan yang Anda bawa pulang.
+            Total durasi 120 menit teori singkat dan praktek langsung. Klik tiap
+            tahap untuk melihat target dan latihan yang Anda bawa pulang.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export function CurriculumRoadmap() {
                     variant={isOpen ? "default" : "secondary"}
                     className="w-fit font-mono text-xs tabular-nums"
                   >
-                    Sesi {session.number}
+                    Tahap {session.number}
                   </Badge>
                   <div>
                     <h3 className="text-base font-bold text-foreground">

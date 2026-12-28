@@ -109,7 +109,7 @@ export default function KelasPortalPage() {
           mode="portal"
           facilitatorMode={facilitatorMode}
           onOpenFacilitatorPin={() => setPinDialogOpen(true)}
-          progressSummary={`${completedSessions.length}/6 Sesi, ${passedQuizzesCount}/6 Kuis`}
+          progressSummary={`${completedSessions.length}/6 Tahap, ${passedQuizzesCount}/6 Kuis`}
         />
 
         {/* Portal Hero Banner */}
@@ -133,7 +133,7 @@ export default function KelasPortalPage() {
                 </div>
 
                 <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
-                  Ruang Belajar dan Praktik 6 Sesi
+                  Ruang Belajar &amp; Praktek (120 Menit)
                 </h1>
 
                 <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">

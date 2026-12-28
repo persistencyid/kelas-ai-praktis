@@ -76,6 +76,8 @@ interface AdminRegistration {
   batch_id: string;
   course_title?: string;
   course_slug?: string;
+  course_ebook_url?: string;
+  course_community_wa_url?: string;
   access_code: string;
   full_name: string;
   whatsapp: string;
@@ -144,6 +146,8 @@ interface CourseFormDraft {
   showInteractiveDemo: boolean;
   highlightsText: string;
   syllabusText: string;
+  ebookUrl: string;
+  communityWaUrl: string;
   packages: CoursePackageDraft[];
 }
 
@@ -175,6 +179,8 @@ function courseToDraft(course: CourseItem): CourseFormDraft {
     syllabusText: course.syllabus
       .map((s) => `${s.title} | ${s.summary}`)
       .join("\n"),
+    ebookUrl: course.ebookUrl || "",
+    communityWaUrl: course.communityWaUrl || "",
     packages: course.packages.map((p) => ({
       ...p,
       featuresText: p.features.join("\n"),
@@ -204,6 +210,8 @@ function emptyCourseDraft(): CourseFormDraft {
     showInteractiveDemo: false,
     highlightsText: "",
     syllabusText: "",
+    ebookUrl: "",
+    communityWaUrl: "",
     packages: [],
   };
 }
@@ -227,6 +235,8 @@ function draftToPayload(draft: CourseFormDraft) {
     seatTotal: Number(draft.seatTotal) || 30,
     feeNote: draft.feeNote.trim(),
     showInteractiveDemo: draft.showInteractiveDemo,
+    ebookUrl: draft.ebookUrl.trim(),
+    communityWaUrl: draft.communityWaUrl.trim(),
     highlights: draft.highlightsText
       .split(/\r?\n/)
       .map((line) => line.trim())
@@ -304,9 +314,15 @@ function buildFollowUpWhatsAppUrl(reg: AdminRegistration): string {
       `Halo ${reg.full_name}, pembayaran paket ${reg.package_name} (${reg.package_price}) untuk kelas "${courseLabel}" sudah terkonfirmasi.`,
       "",
       `Kode Daftar: ${reg.access_code}`,
+      ...(reg.course_ebook_url ? [`Link Ebook PDF: ${reg.course_ebook_url}`] : []),
+      ...(reg.course_community_wa_url
+        ? [`Link Grup WA Komunitas: ${reg.course_community_wa_url}`]
+        : []),
       `Akses Portal Belajar: ${portalUrl}`,
       "",
-      "File Ebook PDF siap dikirim di chat ini. Selamat belajar!",
+      reg.course_ebook_url
+        ? "Silakan simpan tautan Ebook PDF di atas. Selamat belajar!"
+        : "File Ebook PDF siap dikirim di chat ini. Selamat belajar!",
       CLASS_CONFIG.instructor.name,
     ].join("\n");
   } else if (reg.status === "confirmed") {
@@ -314,9 +330,13 @@ function buildFollowUpWhatsAppUrl(reg: AdminRegistration): string {
       `Halo ${reg.full_name}, pendaftaran Anda untuk "${courseLabel}" (${reg.package_name}, ${reg.package_price}) sudah terkonfirmasi.`,
       "",
       `Kode Daftar: ${reg.access_code}`,
+      ...(reg.course_ebook_url ? [`Link Ebook PDF: ${reg.course_ebook_url}`] : []),
+      ...(reg.course_community_wa_url
+        ? [`Link Grup WA Komunitas: ${reg.course_community_wa_url}`]
+        : []),
       `Portal Belajar: ${portalUrl}`,
       "",
-      "Simpan kode daftar ini. Sampai jumpa di sesi live pertama!",
+      "Simpan kode daftar ini. Sampai jumpa di sesi live!",
       CLASS_CONFIG.instructor.name,
     ].join("\n");
   } else {
@@ -2065,6 +2085,63 @@ export default function AdminDashboardPage() {
                     ))}
                   </div>
                 )}
+              </div>
+
+              {/* Akses Privat Peserta (Google Drive & Grup WA) */}
+              <div className="space-y-4 border-t border-border pt-5">
+                <div>
+                  <h3 className="text-sm font-bold text-foreground">
+                    Akses Privat Peserta (Ebook &amp; Grup WA Komunitas)
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Tautan di bawah disimpan privat (tidak pernah ditampilkan di
+                    halaman publik) dan otomatis dimasukkan ke pesan tombol{" "}
+                    <strong>Kirim WA</strong> untuk pendaftar yang sudah
+                    dikonfirmasi.
+                  </p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="c-ebook-url"
+                      className="text-xs font-semibold text-foreground"
+                    >
+                      Link Materi Ebook (Google Drive / PDF)
+                    </label>
+                    <Input
+                      id="c-ebook-url"
+                      type="url"
+                      placeholder="https://drive.google.com/file/d/..."
+                      value={courseDraft.ebookUrl}
+                      onChange={(e) =>
+                        setCourseDraft((d) => ({
+                          ...d,
+                          ebookUrl: e.target.value,
+                        }))
+                      }
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="c-community-url"
+                      className="text-xs font-semibold text-foreground"
+                    >
+                      Link Grup WA Komunitas
+                    </label>
+                    <Input
+                      id="c-community-url"
+                      type="url"
+                      placeholder="https://chat.whatsapp.com/..."
+                      value={courseDraft.communityWaUrl}
+                      onChange={(e) =>
+                        setCourseDraft((d) => ({
+                          ...d,
+                          communityWaUrl: e.target.value,
+                        }))
+                      }
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* Materi & Highlight */}

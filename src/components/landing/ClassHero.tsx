@@ -44,7 +44,7 @@ export function ClassHero({ course }: ClassHeroProps) {
             </h1>
 
             <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Enam sesi praktik bersama{" "}
+              Satu sesi intensif 120 menit teori dan praktek bersama{" "}
               <strong className="font-semibold text-foreground">
                 {CLASS_CONFIG.instructor.name}
               </strong>
@@ -230,10 +230,10 @@ export function ClassHero({ course }: ClassHeroProps) {
         <div className="mx-auto grid max-w-6xl grid-cols-2 divide-y divide-border/70 px-4 sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:px-6">
           <div className="py-5 sm:pr-6">
             <p className="font-mono text-xl font-bold tabular-nums text-foreground">
-              6 Sesi
+              1 Sesi
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              90 menit praktik langsung tiap pertemuan
+              120 menit teori dan praktek langsung
             </p>
           </div>
           <div className="py-5 sm:px-6">
@@ -254,10 +254,10 @@ export function ClassHero({ course }: ClassHeroProps) {
           </div>
           <div className="py-5 sm:pl-6">
             <p className="font-mono text-xl font-bold tabular-nums text-foreground">
-              4 Minggu
+              Grup WA
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Pendampingan praktik bersama Kang Aris
+              Komunitas diskusi bersama Kang Aris
             </p>
           </div>
         </div>

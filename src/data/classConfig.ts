@@ -12,7 +12,7 @@ export const CLASS_CONFIG = {
   startDateFull: "Selasa, 5 Januari 2027",
   format: "Full Online",
   platform: "Live via Zoom / Google Meet",
-  scheduleDetail: "6 Sesi x 90 Menit, plus pendampingan 4 minggu",
+  scheduleDetail: "1 Sesi Intensif (120 Menit Teori & Praktek) + Grup WA Komunitas",
   seatTotal: 30,
   seatRemaining: 30,
   feeLabel: "Mulai IDR 29K (Promo dari 60K)",
@@ -50,7 +50,7 @@ export const CLASS_CONFIG = {
       id: "faq-2",
       question: "Apakah harus punya laptop spek tinggi, atau cukup pakai HP?",
       answer:
-        "Cukup pakai HP Anda sudah bisa ikut seluruh 6 sesi sampai lulus lewat Jalur A. Bagi yang memakai laptop dan ingin mencoba AI Agent untuk mengolah file otomatis, ada Jalur B opsional mulai Sesi 4.",
+        "Cukup pakai HP Anda sudah bisa mengikuti seluruh materi 120 menit sampai selesai lewat Jalur A. Bagi yang memakai laptop dan ingin mencoba AI Agent untuk mengolah file otomatis, ada Jalur B opsional.",
     },
     {
       id: "faq-3",
@@ -62,13 +62,13 @@ export const CLASS_CONFIG = {
       id: "faq-4",
       question: "Kapan Batch 1 dimulai dan bagaimana format pertemuannya?",
       answer:
-        "Batch 1 dimulai Selasa, 5 Januari 2027 secara Full Online lewat Zoom atau Google Meet. Total ada 6 pertemuan (masing-masing 90 menit) yang terdiri dari materi ringkas, demo langsung, dan praktik, lalu lanjut pendampingan 4 minggu setelah Sesi 6.",
+        "Batch 1 dimulai Selasa, 5 Januari 2027 secara Full Online lewat Zoom atau Google Meet. Formatnya 1 sesi intensif selama 120 menit (teori ringkas dan praktek langsung), ditambah akses Grup WA Komunitas untuk diskusi lanjutan.",
     },
     {
       id: "faq-5",
       question: "Kalau saya berhalangan hadir di salah satu sesi live, bagaimana?",
       answer:
-        "Anda tetap bisa mengakses portal belajar di web ini kapan saja. Di dalamnya sudah ada ringkasan 6 sesi, kuis 5 soal per sesi, 11 template prompt, dan ruang praktik mandiri.",
+        "Anda tetap bisa mengakses portal belajar di web ini kapan saja dan bertanya di Grup WA Komunitas. Di dalamnya sudah ada 6 tahap materi, kuis 5 soal per tahap, 11 template prompt, dan ruang praktik mandiri.",
     },
     {
       id: "faq-6",

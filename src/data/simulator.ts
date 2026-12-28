@@ -263,7 +263,7 @@ export const PATH_FINDER_QUESTIONS: PathQuestion[] = [
   },
   {
     id: "goal",
-    question: "Apa target utama Anda setelah lulus 6 sesi ini?",
+    question: "Apa target utama Anda setelah mengikuti sesi 120 menit ini?",
     options: [
       {
         value: "daily-assistant",

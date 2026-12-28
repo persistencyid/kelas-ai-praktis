@@ -43,6 +43,8 @@ export interface CourseItem {
   highlights: string[];
   syllabus: CourseSyllabusItem[];
   showInteractiveDemo: boolean;
+  ebookUrl?: string;
+  communityWaUrl?: string;
   confirmedCount?: number;
   ebookConfirmedCount?: number;
   pendingCount?: number;
@@ -57,15 +59,15 @@ export const DEFAULT_NOTULENSI_PACKAGES: CoursePackage[] = [
     name: "Kelas Live Zoom + Ebook",
     badge: "Paling Populer",
     description:
-      "6 sesi praktik langsung bersama Kang Aris, akses portal belajar, sertifikat, dan pendampingan 4 minggu.",
+      "1 sesi live 120 menit teori dan praktek bersama Kang Aris, akses portal belajar, sertifikat, dan Grup WA Komunitas.",
     originalPrice: "IDR 99K",
     promoPrice: "IDR 49K",
     promoNote: "Hemat 50%",
     features: [
-      "6 sesi live interaktif via Zoom (90 menit per pertemuan)",
-      "Ebook panduan lengkap 6 sesi dan 11 template prompt siap salin",
+      "1 sesi live intensif via Zoom (120 menit teori dan praktek)",
+      "Ebook panduan lengkap notulensi AI dan 11 template prompt siap salin",
       "Akses penuh Portal Belajar (30 soal kuis, simulator, sertifikat)",
-      "Pendampingan praktik 4 minggu di grup bersama Kang Aris",
+      "Akses Grup WA Komunitas untuk diskusi dan tanya jawab",
       "Bisa lewat HP (Jalur A) atau Laptop + AI Agent (Jalur B)",
     ],
     ctaLabel: "Pilih Kelas Zoom + Ebook",
@@ -112,7 +114,7 @@ export const DEFAULT_COURSES: CourseItem[] = [
     startDateFull: "Selasa, 5 Januari 2027",
     format: "Full Online",
     platform: "Live via Zoom / Google Meet",
-    scheduleDetail: "6 Sesi x 90 Menit, plus pendampingan 4 minggu",
+    scheduleDetail: "1 Sesi Intensif (120 Menit Teori & Praktek) + Grup WA Komunitas",
     seatTotal: 30,
     feeNote:
       "Paket Ebook mandiri tidak mengurangi kuota 30 kursi ruang Zoom Batch 1.",
@@ -127,28 +129,28 @@ export const DEFAULT_COURSES: CourseItem[] = [
     ],
     syllabus: [
       {
-        title: "Sesi 1: Pondasi Aman & Privasi Data",
+        title: "Tahap 1 (15 Menit): Pondasi Aman & Privasi Data",
         summary: "Setup akun AI gratis, aturan privasi rapat, dan cara menyamarkan data sensitif.",
       },
       {
-        title: "Sesi 2: Rumus Prompt 5 Baris",
+        title: "Tahap 2 (20 Menit): Rumus Prompt 5 Baris",
         summary: "Mengubah teks mentah menjadi ringkasan terarah dengan penanda [PERIKSA].",
       },
       {
-        title: "Sesi 3: Notulensi Rapat & Verifikasi Fakta",
+        title: "Tahap 3 (25 Menit): Praktek Notulensi Rapat & Cek Fakta",
         summary: "Menyusun daftar keputusan, penanggung jawab, dan cek ulang ke transkrip asli.",
       },
       {
-        title: "Sesi 4: Jalur HP vs Laptop + AI Agent",
+        title: "Tahap 4 (20 Menit): Jalur HP vs Laptop + Agen AI",
         summary: "Memilih alat paling nyaman dan memahami alur kerja Agent AI opsional.",
       },
       {
-        title: "Sesi 5: Dokumen PDF Siap Kirim",
+        title: "Tahap 5 (20 Menit): Dokumen PDF Siap Kirim",
         summary: "Merapikan tata letak laporan rapat dan audit 8 poin kualitas dokumen.",
       },
       {
-        title: "Sesi 6: Evaluasi & Uji Alur Kerja",
-        summary: "Membangun kebiasaan kerja rutin dan rencana pendampingan 4 minggu.",
+        title: "Tahap 6 (20 Menit): Uji Alur Kerja & Grup WA Komunitas",
+        summary: "Membangun kebiasaan kerja rutin dan diskusi lanjutan di Grup WA Komunitas.",
       },
     ],
     showInteractiveDemo: true,

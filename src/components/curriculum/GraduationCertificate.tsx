@@ -146,7 +146,7 @@ export function GraduationCertificate({
     ctx.fillStyle = "#334155";
     ctx.font = "400 24px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(
-      "Telah menyelesaikan 6 sesi praktik langsung Kelas AI Praktis (9 jam pelatihan)",
+      `Telah menyelesaikan sesi intensif ${CLASS_CONFIG.brandName} (120 menit teori & praktek)`,
       canvas.width / 2,
       575
     );
@@ -165,7 +165,7 @@ export function GraduationCertificate({
     ctx.fillStyle = "#1e3a8a";
     ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText(
-      `Progres: ${completedSessionsCount}/6 Sesi, ${passedQuizzesCount}/6 Kuis Lulus, ${criteriaCompletedCount}/${totalCriteriaCount} Kriteria`,
+      `Progres: ${completedSessionsCount}/6 Tahap, ${passedQuizzesCount}/6 Kuis Lulus, ${criteriaCompletedCount}/${totalCriteriaCount} Kriteria`,
       canvas.width / 2,
       712
     );
@@ -230,7 +230,7 @@ export function GraduationCertificate({
         >
           {isFullyEligible
             ? "Siap Terbit (Seluruh Syarat Terpenuhi)"
-            : `Progres: ${completedSessionsCount}/6 Sesi, ${criteriaCompletedCount}/${totalCriteriaCount} Kriteria`}
+            : `Progres: ${completedSessionsCount}/6 Tahap, ${criteriaCompletedCount}/${totalCriteriaCount} Kriteria`}
         </Badge>
       </div>
 
@@ -334,7 +334,7 @@ export function GraduationCertificate({
                   {displayName}
                 </p>
                 <p className="mx-auto max-w-md text-xs leading-relaxed text-muted-foreground">
-                  Telah mengikuti 6 sesi praktik langsung {CLASS_CONFIG.brandName}{" "}
+                  Telah mengikuti sesi intensif 120 menit {CLASS_CONFIG.brandName}{" "}
                   ({pathTitle}) meliputi Rumus Prompt 5 Baris, verifikasi fakta,
                   AI Agent, dan validasi ide usaha.
                 </p>
@@ -408,7 +408,7 @@ export function GraduationCertificate({
                 {displayName}
               </p>
               <p className="mx-auto max-w-lg text-sm leading-relaxed text-slate-600">
-                Telah menyelesaikan 6 sesi pelatihan praktik {CLASS_CONFIG.brandName}{" "}
+                Telah menyelesaikan sesi intensif 120 menit {CLASS_CONFIG.brandName}{" "}
                 ({CLASS_CONFIG.startDate}, {CLASS_CONFIG.format}) pada {pathTitle}.
               </p>
               <div className="flex items-end justify-between border-t border-slate-200 pt-6 text-xs">

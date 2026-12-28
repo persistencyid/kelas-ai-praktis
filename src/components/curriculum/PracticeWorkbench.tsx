@@ -1286,7 +1286,7 @@ ${state.p4Info.transkrip || "[TEMPEL TRANSKRIP DI SINI]"}`;
             </CardContent>
           </Card>
 
-          {/* Kriteria Lulus & Pendampingan 4 Minggu */}
+          {/* Kriteria Lulus & Grup WA Komunitas */}
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader>
@@ -1336,10 +1336,10 @@ ${state.p4Info.transkrip || "[TEMPEL TRANSKRIP DI SINI]"}`;
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">
-                  5. Rencana Pendampingan 4 Minggu Pasca Sesi 6
+                  5. Akses Grup WA Komunitas
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Target bertahap bersama Kang Aris di grup alumni Batch 1.
+                  Ruang diskusi dan tanya jawab praktek bersama Kang Aris.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-2.5">

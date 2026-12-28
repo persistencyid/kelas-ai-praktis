@@ -46,7 +46,7 @@ const MarqueeItem = () => (
     <span className="h-3 w-px bg-white/25" aria-hidden="true" />
     <span>{CLASS_CONFIG.format}</span>
     <span className="h-3 w-px bg-white/25" aria-hidden="true" />
-    <span>6 Sesi Praktik Langsung</span>
+    <span>1 Sesi 120 Menit Teori &amp; Praktek</span>
     <span className="h-3 w-px bg-white/25" aria-hidden="true" />
     <span>Jalur HP dan Laptop</span>
     <span className="h-3 w-px bg-white/25" aria-hidden="true" />
@@ -173,8 +173,9 @@ export function CinematicFooter({ mode = "landing" }: CinematicFooterProps) {
             </h2>
 
             <p className="mb-8 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
-              Mulai dari nol bersama {CLASS_CONFIG.instructor.name}. Enam sesi
-              praktik langsung lewat HP atau laptop, ditambah pendampingan 4 minggu.
+              Mulai dari nol bersama {CLASS_CONFIG.instructor.name}. Satu sesi
+              intensif 120 menit teori dan praktek lewat HP atau laptop, plus
+              akses Grup WA Komunitas.
             </p>
 
             <div ref={linksRef} className="flex flex-col items-center gap-5 w-full">

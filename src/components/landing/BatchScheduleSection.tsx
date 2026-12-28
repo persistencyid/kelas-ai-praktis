@@ -157,7 +157,7 @@ export function BatchScheduleSection({
           </h2>
           <p className="text-sm text-muted-foreground sm:text-base">
             Peserta Zoom dibatasi per angkatan agar setiap orang punya ruang
-            bertanya di sesi live dan mendapat umpan balik selama 4 minggu.
+            bertanya di sesi live dan berdiskusi di Grup WA Komunitas.
           </p>
         </div>
 
@@ -295,7 +295,7 @@ export function BatchScheduleSection({
             {course.showInteractiveDemo && (
               <div className="flex-1 rounded-2xl border border-border bg-card p-6 space-y-3">
                 <h3 className="text-sm font-bold text-foreground">
-                  Pendampingan 4 Minggu Setelah Sesi 6
+                  Akses Grup WA Komunitas
                 </h3>
                 <div className="divide-y divide-border/70">
                   {FOLLOWUP_4_WEEKS.map((w) => (
