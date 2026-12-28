@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
   GraduationCap,
   KeyRound,
@@ -15,16 +16,20 @@ import { BrandMark } from "@/components/shared/BrandMark";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 
 interface SiteHeaderProps {
-  mode: "landing" | "portal";
+  mode: "catalog" | "landing" | "portal";
   facilitatorMode?: boolean;
   onOpenFacilitatorPin?: () => void;
   progressSummary?: string;
 }
 
+const CATALOG_LINKS = [
+  { href: "#katalog", label: "Daftar Kelas" },
+];
+
 const LANDING_LINKS = [
   { href: "#simulasi", label: "Simulasi" },
   { href: "#kurikulum", label: "Kurikulum" },
-  { href: "#cek-jalur", label: "Cek Jalur" },
+  { href: "#paket", label: "Paket & Biaya" },
   { href: "#jadwal", label: "Jadwal" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -45,7 +50,12 @@ export function SiteHeader({
   progressSummary,
 }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navLinks = mode === "landing" ? LANDING_LINKS : PORTAL_LINKS;
+  const navLinks =
+    mode === "catalog"
+      ? CATALOG_LINKS
+      : mode === "landing"
+      ? LANDING_LINKS
+      : PORTAL_LINKS;
 
   return (
     <header className="sticky top-0 z-30 h-16 border-b border-border/80 bg-background/90 backdrop-blur-md print:hidden">
@@ -59,6 +69,15 @@ export function SiteHeader({
           aria-label="Navigasi utama"
           className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground"
         >
+          {mode !== "catalog" && (
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Katalog
+            </Link>
+          )}
           {navLinks.map((item) => (
             <a
               key={item.href}
@@ -74,7 +93,7 @@ export function SiteHeader({
         <div className="flex items-center gap-2">
           <ThemeToggle />
 
-          {mode === "landing" ? (
+          {mode === "catalog" ? (
             <>
               <span className="hidden sm:inline-flex">
                 <Link
@@ -82,7 +101,34 @@ export function SiteHeader({
                   className={buttonVariants({
                     variant: "outline",
                     size: "sm",
-                    className: "gap-1.5 text-xs",
+                    className: "gap-1.5 rounded-xl bg-card text-xs",
+                  })}
+                >
+                  <GraduationCap className="h-3.5 w-3.5" />
+                  Portal Belajar
+                </Link>
+              </span>
+              <a
+                href="#katalog"
+                className={buttonVariants({
+                  size: "sm",
+                  className:
+                    "gap-1.5 rounded-xl bg-brand-cta text-xs font-semibold text-white hover:bg-brand-cta-hover active:scale-[0.98]",
+                })}
+              >
+                Pilih Kelas
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </>
+          ) : mode === "landing" ? (
+            <>
+              <span className="hidden sm:inline-flex">
+                <Link
+                  href="/kelas"
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "sm",
+                    className: "gap-1.5 rounded-xl bg-card text-xs",
                   })}
                 >
                   <GraduationCap className="h-3.5 w-3.5" />
@@ -93,10 +139,11 @@ export function SiteHeader({
                 href="#daftar"
                 className={buttonVariants({
                   size: "sm",
-                  className: "gap-1.5 text-xs font-semibold shadow-xs active:scale-[0.98]",
+                  className:
+                    "gap-1.5 rounded-xl bg-brand-cta text-xs font-semibold text-white hover:bg-brand-cta-hover active:scale-[0.98]",
                 })}
               >
-                Daftar Batch 1
+                Daftar Sekarang
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
             </>
@@ -116,7 +163,7 @@ export function SiteHeader({
                     className: "text-xs",
                   })}
                 >
-                  Info Kelas
+                  Katalog Kelas
                 </Link>
               </span>
               {onOpenFacilitatorPin && (
@@ -124,7 +171,7 @@ export function SiteHeader({
                   size="sm"
                   variant={facilitatorMode ? "default" : "outline"}
                   onClick={onOpenFacilitatorPin}
-                  className="gap-1.5 text-xs active:scale-[0.98]"
+                  className="gap-1.5 rounded-xl text-xs active:scale-[0.98]"
                 >
                   {facilitatorMode ? (
                     <>
@@ -163,6 +210,15 @@ export function SiteHeader({
       {mobileOpen && (
         <div className="border-b border-border bg-background px-4 py-3 shadow-lg lg:hidden">
           <nav className="flex flex-col gap-1">
+            {mode !== "catalog" && (
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/85 hover:bg-muted"
+              >
+                Semua Kelas (Katalog)
+              </Link>
+            )}
             {navLinks.map((item) => (
               <a
                 key={item.href}
@@ -174,30 +230,30 @@ export function SiteHeader({
               </a>
             ))}
             <div className="mt-2 border-t border-border pt-3">
-              {mode === "landing" ? (
-                <Link
-                  href="/kelas"
-                  onClick={() => setMobileOpen(false)}
-                  className={buttonVariants({
-                    variant: "outline",
-                    size: "sm",
-                    className: "w-full gap-1.5",
-                  })}
-                >
-                  <GraduationCap className="h-4 w-4" />
-                  Buka Portal Belajar (/kelas)
-                </Link>
-              ) : (
+              {mode === "portal" ? (
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}
                   className={buttonVariants({
                     variant: "outline",
                     size: "sm",
-                    className: "w-full",
+                    className: "w-full rounded-xl",
                   })}
                 >
-                  Kembali ke Halaman Info Kelas (/)
+                  Kembali ke Katalog Kelas
+                </Link>
+              ) : (
+                <Link
+                  href="/kelas"
+                  onClick={() => setMobileOpen(false)}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "sm",
+                    className: "w-full gap-1.5 rounded-xl",
+                  })}
+                >
+                  <GraduationCap className="h-4 w-4" />
+                  Buka Portal Belajar
                 </Link>
               )}
             </div>

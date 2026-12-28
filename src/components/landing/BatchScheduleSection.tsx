@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
+  ArrowRight,
   Award,
   Calendar,
   CheckCircle2,
@@ -11,235 +11,312 @@ import {
   Video,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { CLASS_CONFIG } from "@/data/classConfig";
 import { FOLLOWUP_4_WEEKS, GRADUATION_CRITERIA } from "@/data/curriculum";
-import { apiUrl } from "@/lib/api";
+import type { CourseItem } from "@/data/courses";
 
-interface BatchQuotaState {
-  seatTotal: number;
-  confirmedCount: number;
-  pendingCount: number;
-  seatRemaining: number;
-  source: "default" | "database" | "fallback";
+interface BatchScheduleSectionProps {
+  course: CourseItem;
+  selectedPackageId: string;
+  onSelectPackage: (pkgId: string) => void;
 }
 
-const DEFAULT_QUOTA: BatchQuotaState = {
-  seatTotal: CLASS_CONFIG.seatTotal,
-  confirmedCount: Math.max(
-    0,
-    CLASS_CONFIG.seatTotal - CLASS_CONFIG.seatRemaining
-  ),
-  pendingCount: 0,
-  seatRemaining: CLASS_CONFIG.seatRemaining,
-  source: "default",
-};
-
-export function BatchScheduleSection() {
-  const [quota, setQuota] = useState<BatchQuotaState>(DEFAULT_QUOTA);
-
-  useEffect(() => {
-    let active = true;
-
-    async function loadQuota() {
-      try {
-        const res = await fetch(apiUrl("/batch-status"), { cache: "no-store" });
-        if (!res.ok) return;
-        const data = (await res.json()) as {
-          ok?: boolean;
-          source?: "database" | "fallback";
-          seatTotal?: number;
-          confirmedCount?: number;
-          pendingCount?: number;
-          seatRemaining?: number;
-        };
-        if (!active || !data.ok || typeof data.seatTotal !== "number") return;
-        setQuota({
-          seatTotal: data.seatTotal,
-          confirmedCount: data.confirmedCount ?? 0,
-          pendingCount: data.pendingCount ?? 0,
-          seatRemaining: data.seatRemaining ?? data.seatTotal,
-          source: data.source ?? "fallback",
-        });
-      } catch {
-        // Keep static default when offline
-      }
-    }
-
-    loadQuota();
-    const handleRefresh = () => {
-      loadQuota();
-    };
-    window.addEventListener("kelas-ai-batch-updated", handleRefresh);
-    return () => {
-      active = false;
-      window.removeEventListener("kelas-ai-batch-updated", handleRefresh);
-    };
-  }, []);
-
+export function BatchScheduleSection({
+  course,
+  selectedPackageId,
+  onSelectPackage,
+}: BatchScheduleSectionProps) {
+  const activePackages = course.packages.filter((p) => p.isActive);
+  const confirmedCount = course.confirmedCount ?? 0;
+  const pendingCount = course.pendingCount ?? 0;
+  const seatTotal = course.seatTotal;
+  const seatRemaining = course.seatRemaining ?? Math.max(0, seatTotal - confirmedCount);
   const filledPercent =
-    quota.seatTotal > 0
-      ? Math.round((quota.confirmedCount / quota.seatTotal) * 100)
-      : 0;
+    seatTotal > 0 ? Math.round((confirmedCount / seatTotal) * 100) : 0;
+
+  const handleChoosePackage = (pkgId: string) => {
+    onSelectPackage(pkgId);
+    const el = document.getElementById("daftar");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
-    <section id="jadwal" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <div className="max-w-2xl space-y-2.5">
-        <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Batch 1 dimulai {CLASS_CONFIG.startDate} ({CLASS_CONFIG.format})
-        </h2>
-        <p className="text-sm text-muted-foreground sm:text-base">
-          Peserta dibatasi per angkatan agar setiap orang punya ruang bertanya
-          di sesi live dan mendapat umpan balik selama 4 minggu setelah Sesi 6.
-        </p>
-      </div>
-
-      <div className="mt-9 grid gap-6 lg:grid-cols-12">
-        {/* Batch Details & Criteria */}
-        <div className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-6 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <Badge className="bg-primary text-primary-foreground">
-              {CLASS_CONFIG.batchName}
-            </Badge>
-            <span className="font-mono text-xs font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
-              {quota.seatRemaining > 0
-                ? `Tersisa ${quota.seatRemaining} dari ${quota.seatTotal} kursi`
-                : `Kuota Batch 1 penuh (${quota.seatTotal} kursi)`}
-            </span>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-border bg-muted/40 p-3.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                <Calendar className="h-4 w-4 text-primary" />
-                Tanggal Mulai
-              </div>
-              <p className="mt-1 text-sm font-bold text-foreground">
-                {CLASS_CONFIG.startDateFull}
-              </p>
-            </div>
-            <div className="rounded-xl border border-border bg-muted/40 p-3.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                <Video className="h-4 w-4 text-primary" />
-                Format Kelas
-              </div>
-              <p className="mt-1 text-sm font-bold text-foreground">
-                {CLASS_CONFIG.format} (Zoom / Meet)
-              </p>
-            </div>
-            <div className="rounded-xl border border-border bg-muted/40 p-3.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                <Clock className="h-4 w-4 text-primary" />
-                Durasi Belajar
-              </div>
-              <p className="mt-1 text-sm font-bold text-foreground">
-                6 Sesi x 90 Menit
-              </p>
-            </div>
-            <div className="rounded-xl border border-border bg-muted/40 p-3.5">
-              <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                <Users className="h-4 w-4 text-primary" />
-                Biaya Kelas
-              </div>
-              <p className="mt-1 text-sm font-bold text-foreground">
-                {CLASS_CONFIG.feeLabel}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-muted-foreground">
-                Keterisian kuota Batch 1
-                {quota.source === "database" ? " (langsung dari sistem)" : ""}
-              </span>
-              <span className="font-mono font-semibold tabular-nums text-foreground">
-                {quota.confirmedCount}/{quota.seatTotal} terkonfirmasi ({filledPercent}%)
-              </span>
-            </div>
-            <Progress value={filledPercent} className="h-2" />
-            <p className="text-xs text-muted-foreground">
-              {quota.source === "database" && quota.pendingCount > 0
-                ? `${quota.pendingCount} pendaftar sedang menunggu konfirmasi. ${CLASS_CONFIG.feeNote}`
-                : CLASS_CONFIG.feeNote}
+    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 space-y-16">
+      {/* Crossed-out Pricing Packages */}
+      {activePackages.length > 0 && (
+        <div id="paket" className="scroll-mt-20 space-y-8">
+          <div className="max-w-2xl space-y-2.5">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Pilih paket belajar yang paling pas
+            </h2>
+            <p className="text-sm text-muted-foreground sm:text-base">
+              Tersedia sesi praktik langsung bersama {CLASS_CONFIG.instructor.name}{" "}
+              atau panduan PDF mandiri untuk belajar di waktu luang.
             </p>
           </div>
 
-          <div className="border-t border-border pt-5 space-y-3">
-            <div className="flex items-center gap-2">
-              <Award className="h-4 w-4 text-primary" />
-              <h3 className="text-sm font-bold text-foreground">
-                5 Kriteria Lulus dan Sertifikat Penyelesaian
-              </h3>
-            </div>
-            <ul className="space-y-2">
-              {GRADUATION_CRITERIA.map((item, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
+          <div className="grid gap-6 md:grid-cols-2">
+            {activePackages.map((pkg) => {
+              const isSelected = selectedPackageId === pkg.id;
+              return (
+                <div
+                  key={pkg.id}
+                  className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-7 transition-colors ${
+                    pkg.isRecommended || isSelected
+                      ? "border-primary bg-card shadow-md ring-1 ring-primary/25"
+                      : "border-border bg-card shadow-xs"
+                  }`}
                 >
-                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+                  <div className="space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-heading text-xl font-bold text-foreground">
+                        {pkg.name}
+                      </h3>
+                      {pkg.badge && (
+                        <Badge
+                          className={
+                            pkg.isRecommended
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-secondary text-secondary-foreground"
+                          }
+                        >
+                          {pkg.badge}
+                        </Badge>
+                      )}
+                    </div>
+
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {pkg.description}
+                    </p>
+
+                    <div className="border-y border-border py-4 font-mono tabular-nums">
+                      <div className="flex flex-wrap items-baseline gap-3">
+                        <span className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+                          {pkg.promoPrice}
+                        </span>
+                        {pkg.originalPrice && (
+                          <s className="text-base text-muted-foreground">
+                            {pkg.originalPrice}
+                          </s>
+                        )}
+                        {pkg.promoNote && (
+                          <span className="text-xs font-bold text-primary">
+                            {pkg.promoNote}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1.5 font-sans text-xs text-muted-foreground">
+                        {pkg.consumesSeat
+                          ? `Termasuk kuota Zoom (${seatRemaining}/${seatTotal} kursi tersisa)`
+                          : "Tidak mengurangi kuota 30 kursi ruang Zoom"}
+                      </p>
+                    </div>
+
+                    <ul className="space-y-2.5">
+                      {pkg.features.map((feat, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Button
+                    type="button"
+                    size="lg"
+                    onClick={() => handleChoosePackage(pkg.id)}
+                    className={`mt-7 h-11 w-full rounded-xl gap-2 text-sm font-bold active:scale-[0.98] ${
+                      pkg.isRecommended
+                        ? "bg-brand-cta text-white hover:bg-brand-cta-hover"
+                        : "bg-foreground text-background hover:bg-foreground/90"
+                    }`}
+                  >
+                    <span>{pkg.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              );
+            })}
           </div>
         </div>
+      )}
 
-        {/* Mentor & 4-Week Mentoring Plan */}
-        <div className="flex flex-col gap-6 lg:col-span-5">
-          <div className="rounded-2xl border border-slate-800 bg-[#0c111d] p-6 text-slate-100 shadow-md space-y-4">
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-lg font-bold text-white">
-                {CLASS_CONFIG.instructor.initials}
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-blue-300">
-                  Mentor Kelas
+      {/* Schedule & Mentor Details */}
+      <div id="jadwal" className="scroll-mt-20 space-y-8">
+        <div className="max-w-2xl space-y-2.5">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
+            {course.name} dimulai {course.startDate} ({course.format})
+          </h2>
+          <p className="text-sm text-muted-foreground sm:text-base">
+            Peserta Zoom dibatasi per angkatan agar setiap orang punya ruang
+            bertanya di sesi live dan mendapat umpan balik selama 4 minggu.
+          </p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-6 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Badge className="bg-primary text-primary-foreground">
+                {course.name}
+              </Badge>
+              <span className="font-mono text-xs font-semibold tabular-nums text-primary">
+                {seatRemaining > 0
+                  ? `Tersisa ${seatRemaining} dari ${seatTotal} kursi Zoom`
+                  : `Kuota Zoom penuh (${seatTotal} kursi)`}
+              </span>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-muted/40 p-3.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                  <Calendar className="h-4 w-4 text-primary" />
+                  Tanggal Mulai
+                </div>
+                <p className="mt-1 text-sm font-bold text-foreground">
+                  {course.startDateFull}
                 </p>
-                <h3 className="text-xl font-bold text-white">
-                  {CLASS_CONFIG.instructor.name}
-                </h3>
-                <p className="text-xs text-slate-400">
-                  {CLASS_CONFIG.instructor.role}
+              </div>
+              <div className="rounded-xl border border-border bg-muted/40 p-3.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                  <Video className="h-4 w-4 text-primary" />
+                  Format Kelas
+                </div>
+                <p className="mt-1 text-sm font-bold text-foreground">
+                  {course.platform}
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-muted/40 p-3.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                  <Clock className="h-4 w-4 text-primary" />
+                  Durasi Belajar
+                </div>
+                <p className="mt-1 text-sm font-bold text-foreground">
+                  {course.scheduleDetail}
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-muted/40 p-3.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+                  <Users className="h-4 w-4 text-primary" />
+                  Biaya Promo
+                </div>
+                <p className="mt-1 font-mono text-sm font-bold text-foreground tabular-nums">
+                  {activePackages.length > 0
+                    ? activePackages.map((p) => p.promoPrice).join(" / ")
+                    : CLASS_CONFIG.feeLabel}
                 </p>
               </div>
             </div>
 
-            <p className="text-xs leading-relaxed text-slate-300 sm:text-sm">
-              {CLASS_CONFIG.instructor.bio}
-            </p>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-medium text-muted-foreground">
+                  Keterisian kuota Zoom {course.name}
+                  {course.source === "database" ? " (langsung dari sistem)" : ""}
+                </span>
+                <span className="font-mono font-semibold tabular-nums text-foreground">
+                  {confirmedCount}/{seatTotal} terkonfirmasi ({filledPercent}%)
+                </span>
+              </div>
+              <Progress value={filledPercent} className="h-2" />
+              <p className="text-xs text-muted-foreground">
+                {course.source === "database" && pendingCount > 0
+                  ? `${pendingCount} pendaftar sedang menunggu konfirmasi. ${course.feeNote}`
+                  : course.feeNote}
+              </p>
+            </div>
 
-            <ul className="space-y-2 border-t border-white/10 pt-4">
-              {CLASS_CONFIG.instructor.highlights.map((hl, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-start gap-2 text-xs text-slate-200"
-                >
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>{hl}</span>
-                </li>
-              ))}
-            </ul>
+            {course.showInteractiveDemo && (
+              <div className="border-t border-border pt-5 space-y-3">
+                <div className="flex items-center gap-2">
+                  <Award className="h-4 w-4 text-primary" />
+                  <h3 className="text-sm font-bold text-foreground">
+                    5 Kriteria Lulus dan Sertifikat Penyelesaian
+                  </h3>
+                </div>
+                <ul className="space-y-2">
+                  {GRADUATION_CRITERIA.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
 
-          <div className="flex-1 rounded-2xl border border-border bg-card p-6 space-y-3">
-            <h3 className="text-sm font-bold text-foreground">
-              Pendampingan 4 Minggu Setelah Sesi 6
-            </h3>
-            <div className="divide-y divide-border/70">
-              {FOLLOWUP_4_WEEKS.map((w) => (
-                <div key={w.week} className="py-2.5 first:pt-1 last:pb-0 text-xs">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-foreground">{w.week}</span>
-                    <span className="font-mono text-[11px] text-primary">
-                      {w.milestone}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-muted-foreground">{w.target}</p>
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <div className="rounded-2xl border border-border bg-surface-ink p-6 text-slate-100 shadow-md space-y-4">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-lg font-bold text-primary-foreground">
+                  {CLASS_CONFIG.instructor.initials}
                 </div>
-              ))}
+                <div>
+                  <p className="text-xs font-semibold text-teal-300">
+                    Mentor Kelas
+                  </p>
+                  <h3 className="text-xl font-bold text-white">
+                    {CLASS_CONFIG.instructor.name}
+                  </h3>
+                  <p className="text-xs text-slate-300">
+                    {CLASS_CONFIG.instructor.role}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">
+                {CLASS_CONFIG.instructor.bio}
+              </p>
+
+              <ul className="space-y-2 border-t border-white/15 pt-4">
+                {CLASS_CONFIG.instructor.highlights.map((hl, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2 text-xs text-slate-200"
+                  >
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                    <span>{hl}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            {course.showInteractiveDemo && (
+              <div className="flex-1 rounded-2xl border border-border bg-card p-6 space-y-3">
+                <h3 className="text-sm font-bold text-foreground">
+                  Pendampingan 4 Minggu Setelah Sesi 6
+                </h3>
+                <div className="divide-y divide-border/70">
+                  {FOLLOWUP_4_WEEKS.map((w) => (
+                    <div
+                      key={w.week}
+                      className="py-2.5 first:pt-1 last:pb-0 text-xs"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-foreground">
+                          {w.week}
+                        </span>
+                        <span className="font-mono text-[11px] text-primary">
+                          {w.milestone}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-muted-foreground">{w.target}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

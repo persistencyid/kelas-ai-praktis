@@ -1,25 +1,23 @@
-# DESIGN.md — Kelas AI Praktis Visual System
+# DESIGN.md - persistencyID Visual System (Booking Pass)
 
 ## Aesthetic Direction
-- **Identity:** Modern Studio Academy (Obsidian & Electric Cobalt) untuk audiens umum non-teknis.
-- **Modes:** Mendukung **Light Mode** (kanvas terang `#fafbfc`, kartu `#ffffff`) dan **Dark Mode** (`#090d16`, kartu `#111827`) dengan kontras WCAG AA+ dan toggle langsung di header.
-- **Surface Discipline:** Tanpa background grid-line dekoratif (lolos `impeccable detect`), tanpa outer neon glow, mengandalkan kontras tipografi, ruang kosong terukur, dan garis pemisah tipis (`border-border`).
+- **Identity:** Booking Pass Studio (Deep Teal + Burnt Orange) untuk platform pemesanan multi-kelas AI **persistencyID**.
+- **Modes:** Light Mode (`#f4faf9` kanvas, `#ffffff` permukaan, `#0f2c2a` teks) dan Dark Mode (`#081514` kanvas, `#0f2120` permukaan, `#ecfdf5` teks) dengan kontras WCAG AA+ dan toggle di header.
+- **Surface Discipline:** Tanpa grid-line dekoratif, tanpa kartu bersarang (nested cards), tanpa eyebrow uppercase di atas judul. Pemisahan daftar kelas dan baris paket menggunakan `border-t` / `divide-y`.
 
 ## Palette Tokens (`src/app/globals.css`)
-- **Canvas:** `#fafbfc` (light) / `#090d16` (dark)
-- **Ink:** `#0c111d` (light) / `#f8fafc` (dark)
-- **Primary Accent (locked):** `#1d4ed8` (light) / `#3b82f6` (dark) — Cobalt Blue
-- **Semantic Success:** `#059669` / `#10b981` (lulus kuis, status terverifikasi)
-- **Semantic Caution:** `#d97706` / `#f59e0b` (stiker `[PERIKSA]`, mode mentor)
-- **Semantic Alert:** `#e11d48` / `#f43f5e` (halusinasi, error PIN/form)
+- **Primary Brand (Teal):** `#0f766e` (light) / `#14b8a6` (dark)
+- **Primary Booking CTA (Burnt Orange):** `#c2410c` (light) / `#ea580c` (dark)
+- **Canvas:** `#f4faf9` (light) / `#081514` (dark)
+- **Surface:** `#ffffff` (light) / `#0f2120` (dark)
+- **Ink:** `#0f2c2a` (light) / `#ecfdf5` (dark)
 
 ## Typography
-- **Primary Sans:** `Plus Jakarta Sans` (weights 400, 500, 600, 700 — cap di bold, tanpa ultra-black 900)
-- **Monospace:** `Geist Mono` (khusus blok prompt, perintah terminal, dan angka progres/kode)
-- **Heading Discipline:** `text-wrap: balance` pada `h1–h3`, Hero H1 maksimal 2 baris di desktop, maksimal 3 eyebrow uppercase di seluruh halaman `/`.
+- **Display / Headings:** `Bricolage Grotesque` (500, 600, 700, 800)
+- **Body / UI:** `Plus Jakarta Sans` (400, 500, 600, 700)
+- **Data / Codes / Prices:** `Geist Mono` + `tabular-nums`
 
-## Component & Motion Rules
-- **Consistent Primary CTA:** Label primer diseragamkan menjadi `Daftar Batch 1` di header, hero, dan footer.
-- **Shape Consistency:** Tombol & input `rounded-xl` (`12px`), kartu `rounded-2xl` (`16px`), badge `rounded-full`.
-- **Modals:** Menggunakan elemen native `<dialog>` (`showModal()`, `overscroll-behavior: contain`).
-- **Motion & Accessibility:** Hanya menganimasikan `transform` dan `opacity`, menghormati `prefers-reduced-motion`, dan menyediakan kontrol Jeda/Putar pada marquee footer.
+## Layout Principles
+- **`/` (Katalog):** Hero Booking Pass asimetris dengan tiket pilih paket harga coret interaktif (`IDR 99K -> 49K` & `IDR 60K -> 29K`) untuk kelas aktif, diikuti daftar *ledger* horizontal untuk semua kelas lain.
+- **`/program/?slug=<slug>` (Detail Kelas):** Penjelasan lengkap, silabus, paket harga coret, kuota kursi Zoom live, dan form pendaftaran dual-save terhubung ke Neon Postgres.
+- **`/admin/` (Dashboard Mentor):** 2 tab utama (`Pendaftar` dan `Pengaturan Kelas`) untuk mengelola pendaftar, menambah kelas baru, mengubah jadwal, kuota, status, dan harga coret tanpa edit kode.

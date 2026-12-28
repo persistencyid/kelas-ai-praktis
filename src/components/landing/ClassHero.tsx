@@ -13,9 +13,18 @@ import {
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { CLASS_CONFIG } from "@/data/classConfig";
+import type { CourseItem } from "@/data/courses";
 
-export function ClassHero() {
+interface ClassHeroProps {
+  course?: CourseItem;
+}
+
+export function ClassHero({ course }: ClassHeroProps) {
   const [previewMode, setPreviewMode] = useState<"before" | "after">("after");
+  const startDate = course?.startDate ?? CLASS_CONFIG.startDate;
+  const format = course?.format ?? CLASS_CONFIG.format;
+  const batchName = course?.name ?? "Batch 1";
+  const courseTitle = course?.title ?? "Implementasi Notulensi dengan Agen AI";
 
   return (
     <>
@@ -26,13 +35,12 @@ export function ClassHero() {
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground shadow-xs">
               <Calendar className="h-3.5 w-3.5 text-primary" />
               <span>
-                Batch 1 mulai <strong>{CLASS_CONFIG.startDate}</strong> ({CLASS_CONFIG.format})
+                {batchName} mulai <strong>{startDate}</strong> ({format})
               </span>
             </div>
 
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
-              Belajar AI dari nol untuk{" "}
-              <span className="text-primary">kerja yang lebih rapi.</span>
+            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.2rem] lg:leading-[1.08]">
+              {courseTitle}
             </h1>
 
             <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -40,19 +48,19 @@ export function ClassHero() {
               <strong className="font-semibold text-foreground">
                 {CLASS_CONFIG.instructor.name}
               </strong>
-              . Bahasa sehari-hari, cukup pakai HP atau laptop tanpa perlu coding.
+              . Mulai dari IDR 29K (Ebook) atau IDR 49K (Live Zoom + Ebook).
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="#daftar"
+                href="#paket"
                 className={buttonVariants({
                   size: "lg",
                   className:
-                    "h-11 rounded-xl px-6 text-sm font-semibold gap-2 active:scale-[0.98]",
+                    "h-11 rounded-xl bg-brand-cta px-6 text-sm font-semibold text-white hover:bg-brand-cta-hover gap-2 active:scale-[0.98]",
                 })}
               >
-                Daftar Batch 1
+                Lihat Paket &amp; Daftar
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a

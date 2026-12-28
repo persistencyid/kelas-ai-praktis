@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Plus_Jakarta_Sans,
+  Geist_Mono,
+} from "next/font/google";
 import "./globals.css";
+
+const bricolageGrotesque = Bricolage_Grotesque({
+  variable: "--font-heading",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -14,21 +24,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kelas AI Praktis Bersama Kang Aris",
+  title: "persistencyID | Platform Pemesanan Kelas AI Bersama Kang Aris",
   description:
-    "Pelatihan AI interaktif 6 sesi (Full Online, mulai 5 Januari 2027) bersama Kang Aris. Belajar dari nol sampai mahir memberi perintah, menyusun notulensi rapat, mengenal AI Agent, dan menguji ide usaha secara realistis.",
+    "Pilih kelas AI praktis bersama Kang Aris: Implementasi Notulensi dengan Agen AI (Batch 1, 5 Januari 2027), Pengenalan Dasar AI sampai Setup Agent AI, Kelas AI untuk ASN & Profesional, dan Kelas AI untuk Orang Tua.",
   openGraph: {
     type: "website",
     locale: "id_ID",
-    title: "Kelas AI Praktis, Mulai 5 Januari 2027 (Full Online)",
+    title: "persistencyID | Kelas AI Praktis Bersama Kang Aris",
     description:
-      "6 sesi praktik langsung bersama Kang Aris. Bisa diikuti lewat HP maupun laptop, lengkap dengan simulator prompt, kuis interaktif, dan pendampingan 4 minggu.",
+      "Platform pemesanan kelas AI untuk umum, tim kantor, ASN, dan orang tua. Batch 1 Notulensi dengan Agen AI dibuka mulai 5 Januari 2027 (promo IDR 49K Zoom+Ebook / IDR 29K Ebook).",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kelas AI Praktis Bersama Kang Aris",
+    title: "persistencyID | Kelas AI Bersama Kang Aris",
     description:
-      "Mulai 5 Januari 2027, Full Online, 6 Sesi x 90 Menit. Daftar langsung lewat WhatsApp 0812-1683-7699.",
+      "Pilih kelas AI sesuai kebutuhan: Notulensi Agen AI, Dasar AI & Agent, ASN & Profesional, dan Orang Tua.",
   },
 };
 
@@ -43,7 +53,7 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

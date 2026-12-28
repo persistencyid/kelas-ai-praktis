@@ -36,6 +36,151 @@ CREATE INDEX IF NOT EXISTS idx_registrations_batch_status
 CREATE INDEX IF NOT EXISTS idx_registrations_created_at
   ON registrations (created_at DESC);
 
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS slug TEXT;
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS title TEXT NOT NULL DEFAULT '';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS subtitle TEXT NOT NULL DEFAULT '';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS category TEXT NOT NULL DEFAULT 'Umum';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS audience TEXT NOT NULL DEFAULT 'Umum & Pemula';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'open';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS is_featured BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS sort_order INTEGER NOT NULL DEFAULT 100;
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS start_date_full TEXT NOT NULL DEFAULT 'Selasa, 5 Januari 2027';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS format TEXT NOT NULL DEFAULT 'Full Online';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS platform TEXT NOT NULL DEFAULT 'Live via Zoom / Google Meet';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS schedule_detail TEXT NOT NULL DEFAULT '6 Sesi x 90 Menit, plus pendampingan 4 minggu';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS fee_note TEXT NOT NULL DEFAULT '';
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS packages JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS highlights JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS syllabus JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS show_interactive_demo BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE batches ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_batches_slug_unique
+  ON batches (slug) WHERE slug IS NOT NULL;
+
+ALTER TABLE registrations ADD COLUMN IF NOT EXISTS package_id TEXT NOT NULL DEFAULT 'zoom-ebook';
+ALTER TABLE registrations ADD COLUMN IF NOT EXISTS package_name TEXT NOT NULL DEFAULT 'Kelas Live Zoom + Ebook';
+ALTER TABLE registrations ADD COLUMN IF NOT EXISTS package_price TEXT NOT NULL DEFAULT 'IDR 49K';
+
 INSERT INTO batches (id, name, start_date, seat_total, is_open)
 VALUES ('batch-1-2027', 'Batch 1', '5 Januari 2027', 30, TRUE)
+ON CONFLICT (id) DO NOTHING;
+
+UPDATE batches
+SET
+  slug = 'notulensi-agen-ai',
+  title = 'Implementasi Notulensi dengan Agen AI',
+  subtitle = 'Ubah rekaman atau transkrip rapat berantakan menjadi keputusan jelas, tabel penanggung jawab, dan PDF siap kirim dengan standar cek fakta.',
+  category = 'Kantor & Tim',
+  audience = 'Karyawan, Admin, Sekretaris, Pengurus Tim',
+  status = 'open',
+  is_featured = TRUE,
+  sort_order = 1,
+  start_date = '5 Januari 2027',
+  start_date_full = 'Selasa, 5 Januari 2027',
+  format = 'Full Online',
+  platform = 'Live via Zoom / Google Meet',
+  schedule_detail = '6 Sesi x 90 Menit, plus pendampingan 4 minggu',
+  fee_note = 'Paket Ebook mandiri tidak mengurangi kuota 30 kursi ruang Zoom Batch 1.',
+  show_interactive_demo = TRUE,
+  packages = '[{"id":"zoom-ebook","name":"Kelas Live Zoom + Ebook","badge":"Paling Populer","description":"6 sesi praktik langsung bersama Kang Aris, akses portal belajar, sertifikat, dan pendampingan 4 minggu.","originalPrice":"IDR 99K","promoPrice":"IDR 49K","promoNote":"Hemat 50%","features":["6 sesi live interaktif via Zoom (90 menit per pertemuan)","Ebook panduan lengkap 6 sesi dan 11 template prompt siap salin","Akses penuh Portal Belajar (30 soal kuis, simulator, sertifikat)","Pendampingan praktik 4 minggu di grup bersama Kang Aris","Bisa lewat HP (Jalur A) atau Laptop + AI Agent (Jalur B)"],"ctaLabel":"Pilih Kelas Zoom + Ebook","isRecommended":true,"consumesSeat":true,"isActive":true},{"id":"ebook-only","name":"Download Ebook Saja","badge":"Belajar Mandiri","description":"Cocok untuk belajar sesuai waktu luang lewat panduan PDF lengkap tanpa sesi Zoom.","originalPrice":"IDR 60K","promoPrice":"IDR 29K","promoNote":"Hemat 51%","features":["Ebook panduan lengkap notulensi dan AI praktis (PDF siap unduh)","11 kerangka prompt siap pakai untuk rapat dan dokumen kerja","Daftar periksa 8 poin keamanan data dan cek fakta AI","Bisa dibaca kapan saja di HP maupun laptop"],"ctaLabel":"Pilih Download Ebook","isRecommended":false,"consumesSeat":false,"isActive":true}]'::jsonb,
+  highlights = '["Menyusun notulensi rapat 1 halaman lengkap dengan keputusan dan tabel PIC","Rumus prompt 5 baris agar AI tidak mengarang angka, nama, atau tenggat","Mengolah transkrip panjang di akun chatbot gratis secara bertahap","Pengenalan alur AI Agent opsional untuk pengguna laptop","Checklist 8 poin keamanan data kerja sebelum mengirim hasil ke tim"]'::jsonb,
+  syllabus = '[{"title":"Sesi 1: Pondasi Aman & Privasi Data","summary":"Setup akun AI gratis, aturan privasi rapat, dan cara menyamarkan data sensitif."},{"title":"Sesi 2: Rumus Prompt 5 Baris","summary":"Mengubah teks mentah menjadi ringkasan terarah dengan penanda [PERIKSA]."},{"title":"Sesi 3: Notulensi Rapat & Verifikasi Fakta","summary":"Menyusun daftar keputusan, penanggung jawab, dan cek ulang ke transkrip asli."},{"title":"Sesi 4: Jalur HP vs Laptop + AI Agent","summary":"Memilih alat paling nyaman dan memahami alur kerja Agent AI opsional."},{"title":"Sesi 5: Dokumen PDF Siap Kirim","summary":"Merapikan tata letak laporan rapat dan audit 8 poin kualitas dokumen."},{"title":"Sesi 6: Evaluasi & Uji Alur Kerja","summary":"Membangun kebiasaan kerja rutin dan rencana pendampingan 4 minggu."}]'::jsonb,
+  updated_at = NOW()
+WHERE id = 'batch-1-2027' AND (slug IS NULL OR slug = '');
+
+INSERT INTO batches (
+  id, slug, name, title, subtitle, category, audience, status,
+  is_featured, sort_order, start_date, start_date_full, format, platform,
+  schedule_detail, seat_total, is_open, fee_note, packages, highlights,
+  syllabus, show_interactive_demo
+)
+VALUES (
+  'dasar-ai-agent',
+  'dasar-ai-agent',
+  'Batch Awal',
+  'Pengenalan Dasar AI sampai Setup Agent AI',
+  'Untuk pemula total yang ingin memahami AI dari nol, mahir memberi perintah, hingga memasang Agent AI pertama secara aman di laptop.',
+  'Pemula & Umum',
+  'Pemula, Mahasiswa, Freelancer, Umum',
+  'coming_soon',
+  FALSE,
+  2,
+  'Segera diumumkan',
+  'Jadwal Batch 1 segera diumumkan',
+  'Full Online',
+  'Live via Zoom / Google Meet',
+  'Jadwal dan durasi diumumkan saat pendaftaran dibuka',
+  30,
+  TRUE,
+  'Masuk daftar tunggu untuk mendapatkan info jadwal pertama dan harga awal.',
+  '[]'::jsonb,
+  '["Memahami cara kerja chatbot AI tanpa bahasa teknis rumit","Menulis perintah yang jelas agar hasil langsung bisa dipakai","Mengenal perbedaan chatbot biasa dengan AI Agent di laptop","Panduan langkah demi langkah setup Agent AI pertama yang aman"]'::jsonb,
+  '[{"title":"Modul 1: Peta Alat AI Gratis","summary":"Memilih platform AI sesuai kebutuhan menulis, merangkum, dan riset harian."},{"title":"Modul 2: Kebiasaan Cek Fakta & Privasi","summary":"Menghindari jawaban halusinasi serta melindungi data pribadi."},{"title":"Modul 3: Pengenalan AI Agent","summary":"Cara Agent membaca file folder kerja dan menjalankan instruksi bertahap."},{"title":"Modul 4: Praktik Setup Agent Pertama","summary":"Instalasi, pengujian tugas sederhana, dan batasan keamanan."}]'::jsonb,
+  FALSE
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO batches (
+  id, slug, name, title, subtitle, category, audience, status,
+  is_featured, sort_order, start_date, start_date_full, format, platform,
+  schedule_detail, seat_total, is_open, fee_note, packages, highlights,
+  syllabus, show_interactive_demo
+)
+VALUES (
+  'ai-asn-profesional',
+  'ai-asn-profesional',
+  'Batch Awal',
+  'Kelas AI untuk ASN & Profesional',
+  'Bantu penyusunan draf surat dinas, telaah dokumen panjang, rekap laporan berkala, dan etika kerahasiaan data instansi.',
+  'Kantor & ASN',
+  'ASN, Staf Administrasi, Manajer, Profesional',
+  'coming_soon',
+  FALSE,
+  3,
+  'Segera diumumkan',
+  'Jadwal Batch 1 segera diumumkan',
+  'Full Online',
+  'Live via Zoom / Google Meet',
+  'Jadwal dan durasi diumumkan saat pendaftaran dibuka',
+  30,
+  TRUE,
+  'Masuk daftar tunggu untuk mendapatkan info jadwal pertama dan harga awal.',
+  '[]'::jsonb,
+  '["Menyusun draf surat resmi, nota dinas, dan ringkasan eksekutif lebih cepat","Menelaah poin penting dari dokumen PDF regulasi atau laporan panjang","Menyamarkan data sensitif dan menjaga kepatuhan privasi instansi","Menyiapkan bahan paparan rapat yang ringkas dan mudah diverifikasi"]'::jsonb,
+  '[{"title":"Modul 1: Batas Aman Data Instansi","summary":"Apa yang boleh dan dilarang dimasukkan ke layanan AI publik."},{"title":"Modul 2: Administrasi & Surat Resmi","summary":"Kerangka prompt draf surat, telaah staf, dan komunikasi formal."},{"title":"Modul 3: Telaah Dokumen Panjang","summary":"Merangkum laporan tebal dan membandingkan poin perubahan."},{"title":"Modul 4: Paparan & Pelaporan Berkala","summary":"Mengubah catatan kerja menjadi poin presentasi yang terukur."}]'::jsonb,
+  FALSE
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO batches (
+  id, slug, name, title, subtitle, category, audience, status,
+  is_featured, sort_order, start_date, start_date_full, format, platform,
+  schedule_detail, seat_total, is_open, fee_note, packages, highlights,
+  syllabus, show_interactive_demo
+)
+VALUES (
+  'ai-orang-tua',
+  'ai-orang-tua',
+  'Batch Awal',
+  'Kelas AI untuk Orang Tua',
+  'Panduan hangat dan praktis bagi ayah serta ibu untuk mendampingi anak belajar kritis, kreatif, dan aman di era AI.',
+  'Keluarga',
+  'Orang Tua, Wali Murid, Pendidik Rumah',
+  'coming_soon',
+  FALSE,
+  4,
+  'Segera diumumkan',
+  'Jadwal Batch 1 segera diumumkan',
+  'Full Online',
+  'Live via Zoom / Google Meet',
+  'Jadwal dan durasi diumumkan saat pendaftaran dibuka',
+  30,
+  TRUE,
+  'Masuk daftar tunggu untuk mendapatkan info jadwal pertama dan harga awal.',
+  '[]'::jsonb,
+  '["Cara sederhana menjelaskan batas dan cara kerja AI kepada anak","Membuat latihan soal, kuis, dan cerita edukatif sesuai usia","Menyusun kesepakatan layar, privasi, dan etika tugas sekolah di rumah","Mengenali tanda anak mulai terlalu bergantung pada jawaban AI"]'::jsonb,
+  '[{"title":"Modul 1: Mengenal AI dengan Tenang","summary":"Apa yang benar-benar membantu anak dan mana yang perlu diawasi."},{"title":"Modul 2: Teman Belajar Kreatif","summary":"Prompt praktis untuk menemani anak memahami pelajaran tanpa menyontek."},{"title":"Modul 3: Kesepakatan Rumah & Privasi","summary":"Melindungi identitas anak dan membangun kebiasaan berpikir kritis."}]'::jsonb,
+  FALSE
+)
 ON CONFLICT (id) DO NOTHING;

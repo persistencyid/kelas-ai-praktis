@@ -122,14 +122,14 @@ export function CinematicFooter({ mode = "landing" }: CinematicFooterProps) {
       <style dangerouslySetInnerHTML={{ __html: STYLES }} />
 
       <div ref={wrapperRef} className="relative w-full print:hidden">
-        <footer className="relative flex min-h-[72dvh] w-full flex-col justify-between overflow-hidden bg-[#0c111d] text-white cinematic-footer-wrapper">
+        <footer className="relative flex min-h-[70dvh] w-full flex-col justify-between overflow-hidden bg-[#081514] text-white cinematic-footer-wrapper">
           {/* Background Wordmark (no decorative grid lines) */}
           <div
             ref={giantTextRef}
             aria-hidden="true"
             className="footer-giant-bg-text pointer-events-none absolute -bottom-2 left-1/2 z-0 -translate-x-1/2 select-none whitespace-nowrap"
           >
-            AI PRAKTIS
+            PERSISTENCYID
           </div>
 
           {/* Marquee Strip + WCAG Pause/Play Control */}
@@ -161,8 +161,8 @@ export function CinematicFooter({ mode = "landing" }: CinematicFooterProps) {
 
           {/* Main Center Content */}
           <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-            <p className="mb-3 text-xs font-semibold text-blue-300">
-              Batch 1 dimulai {CLASS_CONFIG.startDate} ({CLASS_CONFIG.format})
+            <p className="mb-3 text-xs font-semibold text-teal-300">
+              {CLASS_CONFIG.brandName}, mulai {CLASS_CONFIG.startDate} ({CLASS_CONFIG.format})
             </p>
 
             <h2
@@ -183,18 +183,18 @@ export function CinematicFooter({ mode = "landing" }: CinematicFooterProps) {
                   href={quickWaLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-500 active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-brand-cta px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-cta-hover active:scale-[0.98]"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Daftar Batch 1
+                  Tanya via WhatsApp
                 </a>
 
                 <Link
                   href={mode === "landing" ? "/kelas" : "/"}
                   className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-100 transition-colors hover:bg-white/10 active:scale-[0.98]"
                 >
-                  <GraduationCap className="h-4 w-4 text-blue-300" />
-                  {mode === "landing" ? "Buka Portal Belajar" : "Kembali ke Info Kelas"}
+                  <GraduationCap className="h-4 w-4 text-teal-300" />
+                  {mode === "landing" ? "Buka Portal Belajar" : "Kembali ke Katalog"}
                 </Link>
               </div>
             </div>

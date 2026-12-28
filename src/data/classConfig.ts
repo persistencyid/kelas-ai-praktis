@@ -5,8 +5,8 @@ export interface ClassFaqItem {
 }
 
 export const CLASS_CONFIG = {
-  brandName: "Kelas AI Praktis",
-  brandTagline: "Belajar AI dari Nol Bersama Kang Aris",
+  brandName: "persistencyID",
+  brandTagline: "Platform Pemesanan Kelas AI Bersama Kang Aris",
   batchName: "Batch 1, Pendaftaran Dibuka",
   startDate: "5 Januari 2027",
   startDateFull: "Selasa, 5 Januari 2027",
@@ -14,10 +14,10 @@ export const CLASS_CONFIG = {
   platform: "Live via Zoom / Google Meet",
   scheduleDetail: "6 Sesi x 90 Menit, plus pendampingan 4 minggu",
   seatTotal: 30,
-  seatRemaining: 12,
-  feeLabel: "Tanya Biaya Batch 1 via WhatsApp",
+  seatRemaining: 30,
+  feeLabel: "Mulai IDR 29K (Promo dari 60K)",
   feeNote:
-    "Kirim pesan lewat WhatsApp untuk melihat rincian biaya, jam pertemuan 6 sesi, dan ketersediaan kursi Batch 1.",
+    "Pilih paket Kelas Live Zoom + Ebook (IDR 49K) atau Download Ebook Saja (IDR 29K). Konfirmasi cepat lewat WhatsApp Kang Aris.",
   whatsappNumber: "6281216837699",
   whatsappDisplay: "0812-1683-7699",
   instructor: {
