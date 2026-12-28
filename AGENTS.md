@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project Skills & Quality Standards
+
+Proyek ini menggunakan 3 skill aktif yang terpasang di `.agents/skills/`:
+1. **`/humanizer`** (`.agents/skills/humanizer/SKILL.md`): Seluruh teks UI berbahasa Indonesia alami, lugas, dan hangat. Dilarang memakai em-dash (`—`) atau en-dash (`–`) di prosa, kurangi rule-of-three klise, dan hindari nada promosi berlebihan.
+2. **`/taste-skill`** (`.agents/skills/design-taste-frontend/SKILL.md`): Patuhi batas eyebrow (maks 1 per 3 section), rasionalkan middle-dot (`·`), hindari 3 kartu fitur seragam, jaga Hero tetap ringkas (H1 maks 2 baris desktop, subtext maks 20 kata), seragamkan label CTA primer, dan dukung Light + Dark Mode.
+3. **`/impeccable`** (`.agents/skills/impeccable/SKILL.md`): Ikuti `PRODUCT.md` dan `DESIGN.md`, jaga 0 temuan pada `impeccable detect --json src` (tanpa grid-line dekoratif), dan verifikasi visual desktop + mobile pada Light dan Dark Mode.

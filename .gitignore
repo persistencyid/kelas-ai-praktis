@@ -32,6 +32,17 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# neon local link
+.neon
+
+# local agent skill symlinks (machine-specific absolute paths)
+.agents/
+
+# legacy unused Markaz Ilmu assets
+public/downloads/
+public/images/logo-markaz-ilmu.png
 
 # vercel
 .vercel

@@ -1,0 +1,122 @@
+export interface ClassFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const CLASS_CONFIG = {
+  brandName: "Kelas AI Praktis",
+  brandTagline: "Belajar AI dari Nol Bersama Kang Aris",
+  batchName: "Batch 1, Pendaftaran Dibuka",
+  startDate: "5 Januari 2027",
+  startDateFull: "Selasa, 5 Januari 2027",
+  format: "Full Online",
+  platform: "Live via Zoom / Google Meet",
+  scheduleDetail: "6 Sesi x 90 Menit, plus pendampingan 4 minggu",
+  seatTotal: 30,
+  seatRemaining: 12,
+  feeLabel: "Tanya Biaya Batch 1 via WhatsApp",
+  feeNote:
+    "Kirim pesan lewat WhatsApp untuk melihat rincian biaya, jam pertemuan 6 sesi, dan ketersediaan kursi Batch 1.",
+  whatsappNumber: "6281216837699",
+  whatsappDisplay: "0812-1683-7699",
+  instructor: {
+    name: "Kang Aris",
+    initials: "KA",
+    role: "Praktisi dan Mentor Alur Kerja AI",
+    bio: "Kang Aris membantu pemula, pekerja kantoran, dan pemilik usaha memakai AI sebagai alat bantu kerja harian yang rapi dan bisa diperiksa faktanya.",
+    highlights: [
+      "Penjelasan memakai bahasa sehari-hari, tanpa istilah teknis yang rumit",
+      "Setiap sesi melatih verifikasi fakta dan kebiasaan menjaga privasi data",
+      "Berpengalaman menyusun alur dokumen, otomasi AI Agent, dan uji ide produk",
+    ],
+  },
+  // SHA-256 hash of facilitator PIN ("12345678")
+  facilitatorPinHash:
+    "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+  principles: [
+    "AI itu asisten yang cepat, bukan pengambil keputusan akhir.",
+    "Fakta penting tetap dicek manusia: angka, nama, tanggal, kutipan, dan sumbernya.",
+    "Jangan pernah menempel password, OTP, KTP, atau data rahasia klien ke AI publik.",
+  ],
+  classFaqs: [
+    {
+      id: "faq-1",
+      question: "Saya pemula total dan merasa gaptek, apakah bisa mengikuti kelas ini?",
+      answer:
+        "Bisa. Kita mulai dari nol dengan bahasa sehari-hari. Di Sesi 1 Anda dibimbing menyiapkan akun gratis, mengatur privasi, sampai menyalin teks panjang dengan rapi tanpa perlu coding.",
+    },
+    {
+      id: "faq-2",
+      question: "Apakah harus punya laptop spek tinggi, atau cukup pakai HP?",
+      answer:
+        "Cukup pakai HP Anda sudah bisa ikut seluruh 6 sesi sampai lulus lewat Jalur A. Bagi yang memakai laptop dan ingin mencoba AI Agent untuk mengolah file otomatis, ada Jalur B opsional mulai Sesi 4.",
+    },
+    {
+      id: "faq-3",
+      question: "Apakah peserta wajib berlangganan ChatGPT, Claude, atau Gemini berbayar?",
+      answer:
+        "Tidak wajib. Semua praktik bisa dikerjakan memakai akun gratis. Anda juga akan belajar teknik mengirim transkrip panjang secara bertahap agar nyaman di paket gratis.",
+    },
+    {
+      id: "faq-4",
+      question: "Kapan Batch 1 dimulai dan bagaimana format pertemuannya?",
+      answer:
+        "Batch 1 dimulai Selasa, 5 Januari 2027 secara Full Online lewat Zoom atau Google Meet. Total ada 6 pertemuan (masing-masing 90 menit) yang terdiri dari materi ringkas, demo langsung, dan praktik, lalu lanjut pendampingan 4 minggu setelah Sesi 6.",
+    },
+    {
+      id: "faq-5",
+      question: "Kalau saya berhalangan hadir di salah satu sesi live, bagaimana?",
+      answer:
+        "Anda tetap bisa mengakses portal belajar di web ini kapan saja. Di dalamnya sudah ada ringkasan 6 sesi, kuis 5 soal per sesi, 11 template prompt, dan ruang praktik mandiri.",
+    },
+    {
+      id: "faq-6",
+      question: "Apakah aman memakai AI untuk pekerjaan kantor atau data usaha?",
+      answer:
+        "Aman jika Anda tahu batasannya. Sejak Sesi 1 kita mempraktikkan 5 aturan aman, cara mematikan opsi pelatihan model di pengaturan privasi, dan cara menyamarkan data sensitif sebelum diproses AI.",
+    },
+    {
+      id: "faq-7",
+      question: "Apakah di Sesi 6 ada jaminan langsung dapat penghasilan dari AI?",
+      answer:
+        "Tidak ada janji penghasilan instan. Sesi 6 melatih Anda berpikir realistis: menyusun kartu ide, mencari 5 risiko kegagalan lebih awal, lalu mengujinya selama 7 hari bermodal minimal ke calon pelanggan nyata.",
+    },
+    {
+      id: "faq-8",
+      question: "Apa syarat lulus dan bagaimana cara mendapat sertifikatnya?",
+      answer:
+        "Peserta menyelesaikan satu dokumen atau notulensi rapi menjadi PDF, mengecek minimal 3 fakta ke sumber asli, mengisi daftar periksa 8 poin, serta membuat satu kartu produktivitas dan satu rencana uji ide. Sertifikat bisa langsung diunduh di Portal Belajar.",
+    },
+  ] as ClassFaqItem[],
+};
+
+export async function verifyFacilitatorPin(input: string): Promise<boolean> {
+  const trimmed = input.trim();
+  if (!trimmed) return false;
+
+  if (typeof window !== "undefined" && window.crypto?.subtle) {
+    try {
+      const encoded = new TextEncoder().encode(trimmed);
+      const digest = await window.crypto.subtle.digest("SHA-256", encoded);
+      const hex = Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+      return hex === CLASS_CONFIG.facilitatorPinHash;
+    } catch {
+      // Fallback below if Web Crypto is unavailable
+    }
+  }
+
+  let hash = 0;
+  for (let i = 0; i < trimmed.length; i += 1) {
+    hash = (hash * 31 + trimmed.charCodeAt(i)) >>> 0;
+  }
+  return hash === 3849661708;
+}
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${CLASS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    message
+  )}`;
+}
