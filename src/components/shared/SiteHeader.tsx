@@ -124,11 +124,7 @@ export function SiteHeader({
               </span>
               <a
                 href="#katalog"
-                className={buttonVariants({
-                  size: "sm",
-                  className:
-                    "gap-1.5 rounded-xl bg-brand-cta text-xs font-semibold text-white hover:bg-brand-cta-hover active:scale-[0.98]",
-                })}
+                className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand-cta px-3 text-xs font-semibold text-white transition-colors hover:bg-brand-cta-hover active:scale-[0.98] whitespace-nowrap"
               >
                 Pilih Kelas
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -154,11 +150,7 @@ export function SiteHeader({
               </span>
               <a
                 href="#paket"
-                className={buttonVariants({
-                  size: "sm",
-                  className:
-                    "gap-1.5 rounded-xl bg-brand-cta text-xs font-semibold text-white hover:bg-brand-cta-hover active:scale-[0.98]",
-                })}
+                className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand-cta px-3 text-xs font-semibold text-white transition-colors hover:bg-brand-cta-hover active:scale-[0.98] whitespace-nowrap"
               >
                 Daftar Sekarang
                 <ArrowRight className="h-3.5 w-3.5" />

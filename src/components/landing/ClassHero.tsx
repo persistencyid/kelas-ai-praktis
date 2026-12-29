@@ -87,11 +87,7 @@ export function ClassHero({ course }: ClassHeroProps) {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#paket"
-                className={buttonVariants({
-                  size: "lg",
-                  className:
-                    "h-12 rounded-xl bg-brand-cta px-6 text-sm font-bold text-white shadow-lg shadow-brand-cta/25 hover:bg-brand-cta-hover gap-2 active:scale-[0.98]",
-                })}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-brand-cta px-6 text-sm font-bold text-white shadow-lg shadow-brand-cta/25 transition-colors hover:bg-brand-cta-hover active:scale-[0.98] whitespace-nowrap"
               >
                 Pilih Paket &amp; Daftar
                 <ArrowRight className="h-4 w-4" />

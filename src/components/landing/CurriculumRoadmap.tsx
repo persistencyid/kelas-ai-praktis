@@ -191,11 +191,7 @@ export function CurriculumRoadmap() {
         <div className="flex flex-wrap gap-2.5 shrink-0">
           <a
             href="#paket"
-            className={buttonVariants({
-              size: "sm",
-              className:
-                "h-10 rounded-xl bg-brand-cta px-4 text-xs font-bold text-white hover:bg-brand-cta-hover",
-            })}
+            className="inline-flex h-10 items-center justify-center rounded-xl bg-brand-cta px-4 text-xs font-bold text-white transition-colors hover:bg-brand-cta-hover active:scale-[0.98] whitespace-nowrap"
           >
             Lihat Paket
           </a>
