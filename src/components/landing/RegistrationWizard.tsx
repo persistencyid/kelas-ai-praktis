@@ -641,6 +641,20 @@ export function RegistrationWizard({
                       )}
                     </Button>
                   </div>
+
+                  <p className="pt-1 text-center text-xs text-muted-foreground">
+                    Belum siap isi form?{" "}
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Halo ${CLASS_CONFIG.instructor.name}, saya belum sempat isi form dan mau tanya langsung soal kelas ${course.title}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-emerald-700 underline hover:text-emerald-600 dark:text-brand-wa"
+                    >
+                      Chat {CLASS_CONFIG.instructor.name} langsung via WhatsApp
+                    </a>
+                  </p>
                 </form>
               )}
             </div>

@@ -186,3 +186,35 @@ VALUES (
   FALSE
 )
 ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO batches (
+  id, slug, name, title, subtitle, category, audience, status,
+  is_featured, sort_order, start_date, start_date_full, format, platform,
+  schedule_detail, seat_total, is_open, fee_note, packages, highlights,
+  syllabus, show_interactive_demo
+)
+VALUES (
+  'editing-video-tanpa-komputer-canggih',
+  'editing-video-tanpa-komputer-canggih',
+  'Batch Awal',
+  'Kelas Editing Video Tanpa Komputer Canggih',
+  'Belajar merakit, memotong, memberi subtitle, dan merapikan video siap tayang cukup lewat HP, browser, atau laptop standar dengan bantuan alur AI.',
+  'Konten & Kreator',
+  'Kreator Pemula, UMKM, Guru, Admin Sosmed',
+  'coming_soon',
+  FALSE,
+  5,
+  'Segera diumumkan',
+  'Jadwal Batch 1 segera diumumkan',
+  'Full Online',
+  'Live via Zoom / Google Meet',
+  'Jadwal dan durasi diumumkan saat pendaftaran dibuka',
+  30,
+  TRUE,
+  'Masuk daftar tunggu untuk mendapatkan info jadwal pertama dan harga awal.',
+  '[]'::jsonb,
+  '["Menyusun alur naskah singkat dan hook video yang jelas sebelum merekam","Memotong dan merapikan klip di HP atau browser ringan tanpa PC spek tinggi","Membuat subtitle otomatis yang rapi, akurat, dan mudah dibaca di layar HP","Alur ekspor cepat siap unggah ke Reels, TikTok, dan YouTube Shorts"]'::jsonb,
+  '[{"title":"Modul 1: Persiapan Materi & Naskah Singkat","summary":"Menentukan tujuan video, struktur pembuka, dan pengambilan klip yang bersih."},{"title":"Modul 2: Edit & Potong Klip di Perangkat Standar","summary":"Teknik merangkai klip, pacing, dan transisi rapi lewat HP atau browser."},{"title":"Modul 3: Subtitle Otomatis & Audio Jernih","summary":"Menghasilkan teks subtitle cepat dan merapikan suara tanpa software berat."},{"title":"Modul 4: Paket Ekspor Siap Tayang","summary":"Menyesuaikan rasio layar, ukuran file, dan checklist kualitas sebelum unggah."}]'::jsonb,
+  FALSE
+)
+ON CONFLICT (id) DO NOTHING;

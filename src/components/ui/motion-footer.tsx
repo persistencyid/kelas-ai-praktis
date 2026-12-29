@@ -202,7 +202,7 @@ export function CinematicFooter({ mode = "landing" }: CinematicFooterProps) {
           </div>
 
           {/* Bottom Bar */}
-          <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 border-t border-white/10 px-6 py-6 text-xs text-slate-400 md:flex-row">
+          <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 border-t border-white/10 px-6 py-6 pr-20 text-xs text-slate-400 sm:pr-52 md:flex-row">
             <div>
               © 2027 {CLASS_CONFIG.brandName}, Mentor {CLASS_CONFIG.instructor.name}
             </div>

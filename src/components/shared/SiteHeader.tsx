@@ -9,28 +9,29 @@ import {
   KeyRound,
   Lock,
   Menu,
+  MessageCircle,
   X,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { BrandMark } from "@/components/shared/BrandMark";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import { buildWhatsAppUrl, CLASS_CONFIG } from "@/data/classConfig";
 
 interface SiteHeaderProps {
   mode: "catalog" | "landing" | "portal";
+  showCatalogLink?: boolean;
   facilitatorMode?: boolean;
   onOpenFacilitatorPin?: () => void;
   progressSummary?: string;
 }
 
-const CATALOG_LINKS = [
-  { href: "#katalog", label: "Daftar Kelas" },
-];
+const CATALOG_LINKS = [{ href: "#katalog", label: "Daftar Kelas" }];
 
-const LANDING_LINKS = [
-  { href: "#simulasi", label: "Simulasi" },
+const BASE_LANDING_LINKS = [
+  { href: "#manfaat", label: "Manfaat" },
   { href: "#kurikulum", label: "Kurikulum" },
-  { href: "#paket", label: "Paket & Biaya" },
-  { href: "#jadwal", label: "Jadwal" },
+  { href: "#mentor", label: "Mentor" },
+  { href: "#paket", label: "Paket" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -45,17 +46,27 @@ const PORTAL_LINKS = [
 
 export function SiteHeader({
   mode,
+  showCatalogLink = false,
   facilitatorMode = false,
   onOpenFacilitatorPin,
   progressSummary,
 }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const landingLinks = showCatalogLink
+    ? [...BASE_LANDING_LINKS, { href: "#kelas-lain", label: "Kelas Lain" }]
+    : BASE_LANDING_LINKS;
+
   const navLinks =
     mode === "catalog"
       ? CATALOG_LINKS
       : mode === "landing"
-      ? LANDING_LINKS
+      ? landingLinks
       : PORTAL_LINKS;
+
+  const waUrl = buildWhatsAppUrl(
+    `Halo ${CLASS_CONFIG.instructor.name}, saya ingin tanya seputar kelas AI di ${CLASS_CONFIG.brandName}.`
+  );
 
   return (
     <header className="sticky top-0 z-30 h-16 border-b border-border/80 bg-background/90 backdrop-blur-md print:hidden">
@@ -67,15 +78,15 @@ export function SiteHeader({
         {/* Single-line Desktop Nav */}
         <nav
           aria-label="Navigasi utama"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-muted-foreground"
+          className="hidden lg:flex items-center gap-5 text-sm font-medium text-muted-foreground"
         >
-          {mode !== "catalog" && (
+          {mode !== "catalog" && !showCatalogLink && (
             <Link
               href="/"
               className="inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Katalog
+              Beranda
             </Link>
           )}
           {navLinks.map((item) => (
@@ -96,17 +107,20 @@ export function SiteHeader({
           {mode === "catalog" ? (
             <>
               <span className="hidden sm:inline-flex">
-                <Link
-                  href="/kelas"
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={buttonVariants({
                     variant: "outline",
                     size: "sm",
-                    className: "gap-1.5 rounded-xl bg-card text-xs",
+                    className:
+                      "gap-1.5 rounded-xl border-brand-wa/45 bg-brand-wa/10 text-xs font-semibold text-emerald-700 hover:bg-brand-wa/20 dark:text-brand-wa",
                   })}
                 >
-                  <GraduationCap className="h-3.5 w-3.5" />
-                  Portal Belajar
-                </Link>
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Chat WA
+                </a>
               </span>
               <a
                 href="#katalog"
@@ -123,20 +137,23 @@ export function SiteHeader({
           ) : mode === "landing" ? (
             <>
               <span className="hidden sm:inline-flex">
-                <Link
-                  href="/kelas"
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={buttonVariants({
                     variant: "outline",
                     size: "sm",
-                    className: "gap-1.5 rounded-xl bg-card text-xs",
+                    className:
+                      "gap-1.5 rounded-xl border-brand-wa/45 bg-brand-wa/10 text-xs font-semibold text-emerald-700 hover:bg-brand-wa/20 dark:text-brand-wa",
                   })}
                 >
-                  <GraduationCap className="h-3.5 w-3.5" />
-                  Portal Belajar
-                </Link>
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Chat WA
+                </a>
               </span>
               <a
-                href="#daftar"
+                href="#paket"
                 className={buttonVariants({
                   size: "sm",
                   className:
@@ -163,7 +180,7 @@ export function SiteHeader({
                     className: "text-xs",
                   })}
                 >
-                  Katalog Kelas
+                  Beranda
                 </Link>
               </span>
               {onOpenFacilitatorPin && (
@@ -210,13 +227,13 @@ export function SiteHeader({
       {mobileOpen && (
         <div className="border-b border-border bg-background px-4 py-3 shadow-lg lg:hidden">
           <nav className="flex flex-col gap-1">
-            {mode !== "catalog" && (
+            {mode !== "catalog" && !showCatalogLink && (
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
                 className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/85 hover:bg-muted"
               >
-                Semua Kelas (Katalog)
+                Beranda &amp; Semua Kelas
               </Link>
             )}
             {navLinks.map((item) => (
@@ -229,7 +246,22 @@ export function SiteHeader({
                 {item.label}
               </a>
             ))}
-            <div className="mt-2 border-t border-border pt-3">
+            <div className="mt-2 flex flex-col gap-2 border-t border-border pt-3">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "sm",
+                  className:
+                    "w-full gap-1.5 rounded-xl border-brand-wa/45 bg-brand-wa/10 font-semibold text-emerald-700 dark:text-brand-wa",
+                })}
+              >
+                <MessageCircle className="h-4 w-4" />
+                Chat {CLASS_CONFIG.instructor.name} via WA
+              </a>
               {mode === "portal" ? (
                 <Link
                   href="/"
@@ -240,7 +272,7 @@ export function SiteHeader({
                     className: "w-full rounded-xl",
                   })}
                 >
-                  Kembali ke Katalog Kelas
+                  Kembali ke Beranda
                 </Link>
               ) : (
                 <Link

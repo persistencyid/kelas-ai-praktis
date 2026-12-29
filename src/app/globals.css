@@ -44,6 +44,8 @@
   --color-brand-cta-hover: var(--brand-cta-hover);
   --color-brand-success: var(--brand-success);
   --color-brand-amber: var(--brand-amber);
+  --color-brand-wa: var(--brand-wa);
+  --color-brand-wa-hover: var(--brand-wa-hover);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -77,6 +79,8 @@
   --brand-cta-hover: #9a3412;
   --brand-success: #0f766e;
   --brand-amber: #d97706;
+  --brand-wa: #25d366;
+  --brand-wa-hover: #1eb958;
   --chart-1: #0f766e;
   --chart-2: #c2410c;
   --chart-3: #d97706;
@@ -117,6 +121,8 @@
   --brand-cta-hover: #c2410c;
   --brand-success: #2dd4bf;
   --brand-amber: #f59e0b;
+  --brand-wa: #25d366;
+  --brand-wa-hover: #1eb958;
   --sidebar: #0c1d1c;
   --sidebar-foreground: #ecfdf5;
   --sidebar-primary: #14b8a6;

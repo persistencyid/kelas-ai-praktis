@@ -24,7 +24,7 @@ function getClientTheme(): "dark" | "light" {
 }
 
 function getServerTheme(): "dark" | "light" {
-  return "light";
+  return "dark";
 }
 
 export function ThemeToggle() {

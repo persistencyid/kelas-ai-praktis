@@ -4,6 +4,7 @@ import {
   Plus_Jakarta_Sans,
   Geist_Mono,
 } from "next/font/google";
+import { FloatingWhatsAppButton } from "@/components/shared/FloatingWhatsAppButton";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("kelas-ai-theme-v1");var d=s==="dark"||(s!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("kelas-ai-theme-v1");var d=s!=="light";document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -53,13 +54,14 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
+        <FloatingWhatsAppButton />
       </body>
     </html>
   );

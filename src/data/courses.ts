@@ -315,6 +315,59 @@ export const DEFAULT_COURSES: CourseItem[] = [
     seatRemaining: 30,
     source: "default",
   },
+  {
+    id: "editing-video-tanpa-komputer-canggih",
+    slug: "editing-video-tanpa-komputer-canggih",
+    name: "Batch Awal",
+    title: "Kelas Editing Video Tanpa Komputer Canggih",
+    subtitle:
+      "Belajar merakit, memotong, memberi subtitle, dan merapikan video siap tayang cukup lewat HP, browser, atau laptop standar dengan bantuan alur AI.",
+    category: "Konten & Kreator",
+    audience: "Kreator Pemula, UMKM, Guru, Admin Sosmed",
+    status: "coming_soon",
+    isFeatured: false,
+    sortOrder: 5,
+    startDate: "Segera diumumkan",
+    startDateFull: "Jadwal Batch 1 segera diumumkan",
+    format: "Full Online",
+    platform: "Live via Zoom / Google Meet",
+    scheduleDetail: "Jadwal dan durasi diumumkan saat pendaftaran dibuka",
+    seatTotal: 30,
+    feeNote:
+      "Masuk daftar tunggu untuk mendapatkan info jadwal pertama dan harga awal.",
+    isOpen: true,
+    packages: [],
+    highlights: [
+      "Menyusun alur naskah singkat dan hook video yang jelas sebelum merekam",
+      "Memotong dan merapikan klip di HP atau browser ringan tanpa PC spek tinggi",
+      "Membuat subtitle otomatis yang rapi, akurat, dan mudah dibaca di layar HP",
+      "Alur ekspor cepat siap unggah ke Reels, TikTok, dan YouTube Shorts",
+    ],
+    syllabus: [
+      {
+        title: "Modul 1: Persiapan Materi & Naskah Singkat",
+        summary: "Menentukan tujuan video, struktur pembuka, dan pengambilan klip yang bersih.",
+      },
+      {
+        title: "Modul 2: Edit & Potong Klip di Perangkat Standar",
+        summary: "Teknik merangkai klip, pacing, dan transisi rapi lewat HP atau browser.",
+      },
+      {
+        title: "Modul 3: Subtitle Otomatis & Audio Jernih",
+        summary: "Menghasilkan teks subtitle cepat dan merapikan suara tanpa software berat.",
+      },
+      {
+        title: "Modul 4: Paket Ekspor Siap Tayang",
+        summary: "Menyesuaikan rasio layar, ukuran file, dan checklist kualitas sebelum unggah.",
+      },
+    ],
+    showInteractiveDemo: false,
+    confirmedCount: 0,
+    ebookConfirmedCount: 0,
+    pendingCount: 0,
+    seatRemaining: 30,
+    source: "default",
+  },
 ];
 
 export function getFeaturedDefaultCourse(): CourseItem {

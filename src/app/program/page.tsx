@@ -10,20 +10,17 @@ import {
   CheckCircle2,
   Clock,
   Loader2,
+  MessageCircle,
   Users,
   Video,
 } from "lucide-react";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { BatchScheduleSection } from "@/components/landing/BatchScheduleSection";
-import { ClassFaqSection } from "@/components/landing/ClassFaqSection";
-import { ClassHero } from "@/components/landing/ClassHero";
-import { CurriculumRoadmap } from "@/components/landing/CurriculumRoadmap";
-import { PathFinderQuiz } from "@/components/landing/PathFinderQuiz";
-import { ProblemSolutionBand } from "@/components/landing/ProblemSolutionBand";
-import { PromptSimulator } from "@/components/landing/PromptSimulator";
+import { MasterclassLandingView } from "@/components/landing/MasterclassLandingView";
 import { RegistrationWizard } from "@/components/landing/RegistrationWizard";
 import { CinematicFooter } from "@/components/ui/motion-footer";
 import { Badge } from "@/components/ui/badge";
+import { buildWhatsAppUrl, CLASS_CONFIG } from "@/data/classConfig";
 import { apiUrl } from "@/lib/api";
 import {
   CourseItem,
@@ -137,33 +134,17 @@ function ProgramDetailContent() {
     );
   }
 
-  // Full interactive experience for classes with showInteractiveDemo (Notulensi Agen AI)
+  // Full Masterclass experience for classes with showInteractiveDemo (Notulensi Agen AI)
   if (course.showInteractiveDemo) {
     return (
-      <div className="relative min-h-screen w-full overflow-x-hidden bg-background font-sans selection:bg-primary/20">
-        <main className="relative z-10 min-h-screen w-full rounded-b-3xl border-b border-border bg-background shadow-2xl">
-          <SiteHeader mode="landing" />
-          <ClassHero course={course} />
-          <ProblemSolutionBand />
-          <PromptSimulator />
-          <CurriculumRoadmap />
-          <PathFinderQuiz onApplyRecommendation={handleApplyRecommendation} />
-          <BatchScheduleSection
-            course={course}
-            selectedPackageId={selectedPackageId}
-            onSelectPackage={setSelectedPackageId}
-          />
-          <RegistrationWizard
-            course={course}
-            selectedPackageId={selectedPackageId}
-            onSelectPackage={setSelectedPackageId}
-            recommendedPath={recommendedPath}
-            recommendedDevice={recommendedDevice}
-          />
-          <ClassFaqSection />
-        </main>
-        <CinematicFooter mode="landing" />
-      </div>
+      <MasterclassLandingView
+        course={course}
+        selectedPackageId={selectedPackageId}
+        onSelectPackage={setSelectedPackageId}
+        recommendedPath={recommendedPath}
+        recommendedDevice={recommendedDevice}
+        onApplyRecommendation={handleApplyRecommendation}
+      />
     );
   }
 
@@ -235,7 +216,7 @@ function ProgramDetailContent() {
               )}
             </div>
 
-            <div className="pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#daftar"
                 className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand-cta px-6 text-sm font-bold text-white transition-colors hover:bg-brand-cta-hover active:scale-[0.98]"
@@ -246,6 +227,17 @@ function ProgramDetailContent() {
                   ? "Masuk Daftar Tunggu"
                   : "Hubungi via WhatsApp"}
                 <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  `Halo ${CLASS_CONFIG.instructor.name}, saya tertarik kelas "${course.title}" di ${CLASS_CONFIG.brandName}. Boleh info jadwal dan detailnya?`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-brand-wa/45 bg-brand-wa/10 px-5 text-sm font-bold text-emerald-700 transition-colors hover:bg-brand-wa/20 dark:text-brand-wa active:scale-[0.98]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Tanya via WA
               </a>
             </div>
           </div>
